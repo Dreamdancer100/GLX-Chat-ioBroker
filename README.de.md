@@ -21,6 +21,14 @@
 
 ---
 
+## 📸 Bildschirmfotos
+
+<p align="center">
+<a href="screenshots/01.png"><img src="screenshots/01.png" width="49%" alt="Smart-Home-Meldungen und Buttons im Chat" title="Smart-Home-Meldungen und Buttons im Chat"></a>
+<a href="screenshots/02.png"><img src="screenshots/02.png" width="49%" alt="Bot und Schnittstelle für ioBroker" title="Bot und Schnittstelle für ioBroker"></a>
+<a href="screenshots/03.png"><img src="screenshots/03.png" width="49%" alt="Der eingebaute Chat-Server: Gruppen wie bei Telegram" title="Der eingebaute Chat-Server: Gruppen wie bei Telegram"></a>
+</p>
+
 ## 📖 Über GLX Chat ioBroker-Adapter
 
 Der Adapter GLX Chat verbindet dein ioBroker mit GLX Chat, deinem eigenen Messenger. Dein Smart Home schickt dir Meldungen, Bilder und Dateien in den Chat, und du schaltest per Nachricht oder Button. Alles im Umfang des bekannten Telegram-Adapters, aber über deinen eigenen Server.
