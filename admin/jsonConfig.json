@@ -1,0 +1,1047 @@
+{
+  "i18n": false,
+  "type": "tabs",
+  "items": {
+    "_verbindung": {
+      "type": "panel",
+      "label": {
+        "en": "Connection",
+        "de": "Verbindung",
+        "ru": "Подключение",
+        "pt": "Ligação",
+        "nl": "Verbinding",
+        "fr": "Connexion",
+        "it": "Connessione",
+        "es": "Conexión",
+        "pl": "Połączenie",
+        "uk": "З’єднання",
+        "zh-cn": "连接"
+      },
+      "items": {
+        "_h": {
+          "type": "header",
+          "text": {
+            "en": "GLX Cloud",
+            "de": "GLX Cloud",
+            "ru": "GLX Cloud",
+            "pt": "GLX Cloud",
+            "nl": "GLX Cloud",
+            "fr": "GLX Cloud",
+            "it": "GLX Cloud",
+            "es": "GLX Cloud",
+            "pl": "GLX Cloud",
+            "uk": "GLX Cloud",
+            "zh-cn": "GLX Cloud"
+          },
+          "size": 3
+        },
+        "url": {
+          "type": "text",
+          "label": {
+            "en": "GLX Cloud address",
+            "de": "Adresse der GLX Cloud",
+            "ru": "Адрес GLX Cloud",
+            "pt": "Endereço da GLX Cloud",
+            "nl": "Adres van de GLX Cloud",
+            "fr": "Adresse du GLX Cloud",
+            "it": "Indirizzo di GLX Cloud",
+            "es": "Dirección de GLX Cloud",
+            "pl": "Adres GLX Cloud",
+            "uk": "Адреса GLX Cloud",
+            "zh-cn": "GLX Cloud 地址"
+          },
+          "help": {
+            "en": "Your GLX Cloud address, as you open it in the browser (e.g. https://cloud.yourname.com)",
+            "de": "Die Adresse deiner GLX Cloud, so wie du sie im Browser öffnest (z. B. https://cloud.deinname.de)",
+            "ru": "например, https://cloud.my-domain.com",
+            "pt": "p. ex. https://cloud.my-domain.com",
+            "nl": "bijv. https://cloud.my-domain.com",
+            "fr": "p. ex. https://cloud.my-domain.com",
+            "it": "ad es. https://cloud.my-domain.com",
+            "es": "p. ej. https://cloud.my-domain.com",
+            "pl": "np. https://cloud.my-domain.com",
+            "uk": "наприклад, https://cloud.my-domain.com",
+            "zh-cn": "例如 https://cloud.my-domain.com"
+          },
+          "xs": 12,
+          "md": 8
+        },
+        "_hBot": {
+          "type": "header",
+          "size": 4,
+          "newLine": true,
+          "text": {
+            "en": "Set up bot",
+            "de": "Bot einrichten",
+            "ru": "Настроить бота",
+            "pt": "Configurar bot",
+            "nl": "Bot instellen",
+            "fr": "Configurer le bot",
+            "it": "Configura bot",
+            "es": "Configurar bot",
+            "pl": "Skonfiguruj bota",
+            "uk": "Налаштувати бота",
+            "zh-cn": "设置机器人"
+          }
+        },
+        "_kontoInfo": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "text": {
+            "en": "Sign in with your GLX Chat account and confirm in the browser. Choose a bot or create a new one. Click “Use bot”, then Save. The key is filled in automatically.",
+            "de": "Mit deinem GLX-Chat-Konto anmelden und im Browser bestätigen. Bot wählen oder neuen anlegen. „Bot übernehmen“ klicken, dann Speichern. Der Schlüssel wird automatisch eingetragen.",
+            "ru": "Войдите с учётной записью GLX Chat и подтвердите в браузере. Выберите бота или создайте нового. Нажмите «Использовать бота», затем «Сохранить». Ключ подставится автоматически.",
+            "pt": "Entre com a sua conta GLX Chat e confirme no navegador. Escolha um bot ou crie um novo. Clique em “Usar bot” e depois em Guardar. A chave é preenchida automaticamente.",
+            "nl": "Meld je aan met je GLX Chat-account en bevestig in de browser. Kies een bot of maak een nieuwe. Klik op “Bot gebruiken” en daarna op Opslaan. De sleutel wordt automatisch ingevuld.",
+            "fr": "Connectez-vous avec votre compte GLX Chat et confirmez dans le navigateur. Choisissez un bot ou créez-en un. Cliquez sur « Utiliser le bot », puis Enregistrer. La clé est remplie automatiquement.",
+            "it": "Accedi con il tuo account GLX Chat e conferma nel browser. Scegli un bot o creane uno nuovo. Clicca “Usa bot”, poi Salva. La chiave viene inserita automaticamente.",
+            "es": "Inicia sesión con tu cuenta de GLX Chat y confirma en el navegador. Elige un bot o crea uno nuevo. Pulsa «Usar bot» y luego Guardar. La clave se rellena sola.",
+            "pl": "Zaloguj się kontem GLX Chat i potwierdź w przeglądarce. Wybierz bota lub utwórz nowego. Kliknij „Użyj bota”, potem Zapisz. Klucz zostanie wpisany automatycznie.",
+            "uk": "Увійдіть з обліковим записом GLX Chat і підтвердьте в браузері. Виберіть бота або створіть нового. Натисніть «Використати бота», потім «Зберегти». Ключ підставиться автоматично.",
+            "zh-cn": "使用 GLX Chat 账户登录并在浏览器中确认。 选择一个机器人或新建一个。 点击“使用机器人”，然后保存。密钥会自动填入。"
+          }
+        },
+        "_kontoAnmelden": {
+          "type": "sendTo",
+          "command": "kontoAnmelden",
+          "newLine": true,
+          "xs": 12,
+          "md": 4,
+          "openUrl": true,
+          "useNative": true,
+          "showProcess": true,
+          "variant": "outlined",
+          "label": {
+            "en": "Sign in with GLX Chat",
+            "de": "Mit GLX Chat anmelden",
+            "ru": "Войти через GLX Chat",
+            "pt": "Entrar com GLX Chat",
+            "nl": "Aanmelden met GLX Chat",
+            "fr": "Se connecter avec GLX Chat",
+            "it": "Accedi con GLX Chat",
+            "es": "Iniciar sesión con GLX Chat",
+            "pl": "Zaloguj przez GLX Chat",
+            "uk": "Увійти через GLX Chat",
+            "zh-cn": "使用 GLX Chat 登录"
+          },
+          "jsonData": "{\"url\":\"${data.url}\"}"
+        },
+        "botWahl": {
+          "type": "selectSendTo",
+          "command": "kontoBots",
+          "alsoDependsOn": [
+            "kontoStand"
+          ],
+          "xs": 12,
+          "md": 4,
+          "noTranslation": true,
+          "label": {
+            "en": "Choose bot",
+            "de": "Bot auswählen",
+            "ru": "Бот",
+            "pt": "Bot",
+            "nl": "Bot",
+            "fr": "Bot",
+            "it": "Bot",
+            "es": "Bot",
+            "pl": "Bot",
+            "uk": "Бот",
+            "zh-cn": "机器人"
+          }
+        },
+        "botName": {
+          "type": "text",
+          "xs": 12,
+          "md": 4,
+          "hidden": "data.botWahl !== 'neu'",
+          "placeholder": "Aqua Bot",
+          "label": {
+            "en": "Name of the new bot",
+            "de": "Name des neuen Bots",
+            "ru": "Имя нового бота",
+            "pt": "Nome do novo bot",
+            "nl": "Naam van de nieuwe bot",
+            "fr": "Nom du nouveau bot",
+            "it": "Nome del nuovo bot",
+            "es": "Nombre del bot nuevo",
+            "pl": "Nazwa nowego bota",
+            "uk": "Ім’я нового бота",
+            "zh-cn": "新机器人名称"
+          }
+        },
+        "_kontoUebernehmen": {
+          "type": "sendTo",
+          "command": "kontoUebernehmen",
+          "newLine": true,
+          "xs": 12,
+          "md": 4,
+          "useNative": true,
+          "showProcess": true,
+          "hidden": "!data.botWahl",
+          "label": {
+            "en": "Use bot",
+            "de": "Bot übernehmen",
+            "ru": "Использовать бота",
+            "pt": "Usar bot",
+            "nl": "Bot gebruiken",
+            "fr": "Utiliser le bot",
+            "it": "Usa bot",
+            "es": "Usar bot",
+            "pl": "Użyj bota",
+            "uk": "Використати бота",
+            "zh-cn": "使用机器人"
+          },
+          "jsonData": "{\"wahl\":\"${data.botWahl}\",\"name\":\"${data.botName}\"}"
+        },
+        "botInfo": {
+          "type": "text",
+          "readOnly": true,
+          "xs": 12,
+          "md": 8,
+          "hidden": "!data.botInfo",
+          "label": {
+            "en": "Connected bot",
+            "de": "Verbundener Bot",
+            "ru": "Подключённый бот",
+            "pt": "Bot ligado",
+            "nl": "Verbonden bot",
+            "fr": "Bot connecté",
+            "it": "Bot collegato",
+            "es": "Bot conectado",
+            "pl": "Połączony bot",
+            "uk": "Підключений бот",
+            "zh-cn": "已连接的机器人"
+          }
+        },
+        "botKey": {
+          "type": "password",
+          "label": {
+            "en": "Bot key",
+            "de": "Bot-Schlüssel",
+            "ru": "Ключ бота",
+            "pt": "Chave do bot",
+            "nl": "Botsleutel",
+            "fr": "Clé du bot",
+            "it": "Chiave del bot",
+            "es": "Clave del bot",
+            "pl": "Klucz bota",
+            "uk": "Ключ бота",
+            "zh-cn": "机器人密钥"
+          },
+          "help": {
+            "en": "Filled in automatically by “Use bot”. You can also paste a key here.",
+            "de": "Wird von „Bot übernehmen“ automatisch eingetragen. Du kannst auch einen Schlüssel einfügen.",
+            "ru": "Заполняется автоматически кнопкой «Использовать бота». Можно вставить ключ вручную.",
+            "pt": "Preenchida automaticamente por “Usar bot”. Também pode colar uma chave.",
+            "nl": "Wordt automatisch ingevuld door “Bot gebruiken”. Je kunt ook zelf een sleutel plakken.",
+            "fr": "Remplie automatiquement par « Utiliser le bot ». Vous pouvez aussi coller une clé.",
+            "it": "Inserita automaticamente da “Usa bot”. Puoi anche incollare una chiave.",
+            "es": "Se rellena sola con «Usar bot». También puedes pegar una clave.",
+            "pl": "Wpisywany automatycznie przez „Użyj bota”. Możesz też wkleić klucz.",
+            "uk": "Заповнюється автоматично кнопкою «Використати бота». Можна вставити ключ вручну.",
+            "zh-cn": "由“使用机器人”自动填入，也可以手动粘贴密钥。"
+          },
+          "xs": 12,
+          "md": 8,
+          "repeat": false,
+          "newLine": true,
+          "visible": true
+        },
+        "_test": {
+          "type": "sendTo",
+          "command": "test",
+          "label": {
+            "en": "Test connection",
+            "de": "Verbindung testen",
+            "ru": "Проверить подключение",
+            "pt": "Testar ligação",
+            "nl": "Verbinding testen",
+            "fr": "Tester la connexion",
+            "it": "Prova connessione",
+            "es": "Probar conexión",
+            "pl": "Testuj połączenie",
+            "uk": "Перевірити з’єднання",
+            "zh-cn": "测试连接"
+          },
+          "jsonData": "{\"url\":\"${data.url}\",\"botKey\":\"${data.botKey}\"}",
+          "useNative": false,
+          "showProcess": true,
+          "xs": 12,
+          "md": 4
+        },
+        "pollTimeout": {
+          "type": "number",
+          "min": 5,
+          "max": 50,
+          "label": {
+            "en": "Long-poll timeout (seconds)",
+            "de": "Wartezeit beim Abholen (Sekunden)",
+            "ru": "Время ожидания опроса (секунды)",
+            "pt": "Tempo de espera da consulta (segundos)",
+            "nl": "Wachttijd bij ophalen (seconden)",
+            "fr": "Délai d’attente de l’interrogation (secondes)",
+            "it": "Tempo di attesa del polling (secondi)",
+            "es": "Tiempo de espera de la consulta (segundos)",
+            "pl": "Czas oczekiwania odpytywania (sekundy)",
+            "uk": "Час очікування опитування (секунди)",
+            "zh-cn": "长轮询超时（秒）"
+          },
+          "xs": 12,
+          "md": 4
+        },
+        "language": {
+          "type": "select",
+          "label": {
+            "en": "Language of bot texts",
+            "de": "Sprache der Bot-Texte",
+            "ru": "Язык текстов бота",
+            "pt": "Idioma dos textos do bot",
+            "nl": "Taal van de bot-teksten",
+            "fr": "Langue des textes du bot",
+            "it": "Lingua dei testi del bot",
+            "es": "Idioma de los textos del bot",
+            "pl": "Język tekstów bota",
+            "uk": "Мова текстів бота",
+            "zh-cn": "机器人文本语言"
+          },
+          "options": [
+            {
+              "value": "",
+              "label": {
+                "en": "like ioBroker",
+                "de": "wie ioBroker",
+                "ru": "как в ioBroker",
+                "pt": "como o ioBroker",
+                "nl": "zoals ioBroker",
+                "fr": "comme ioBroker",
+                "it": "come ioBroker",
+                "es": "como ioBroker",
+                "pl": "jak ioBroker",
+                "uk": "як в ioBroker",
+                "zh-cn": "与 ioBroker 相同"
+              }
+            },
+            {
+              "value": "de",
+              "label": "Deutsch"
+            },
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "ru",
+              "label": "Русский"
+            },
+            {
+              "value": "pt",
+              "label": "Português"
+            },
+            {
+              "value": "nl",
+              "label": "Nederlands"
+            },
+            {
+              "value": "fr",
+              "label": "Français"
+            },
+            {
+              "value": "it",
+              "label": "Italiano"
+            },
+            {
+              "value": "es",
+              "label": "Español"
+            },
+            {
+              "value": "pl",
+              "label": "Polski"
+            },
+            {
+              "value": "uk",
+              "label": "Українська"
+            },
+            {
+              "value": "zh-cn",
+              "label": "简体中文"
+            }
+          ],
+          "xs": 12,
+          "md": 4
+        }
+      }
+    },
+    "_server": {
+      "type": "panel",
+      "label": {
+        "en": "Chat server",
+        "de": "Chat-Server"
+      },
+      "items": {
+        "_h": {
+          "type": "header",
+          "text": {
+            "en": "Own chat server (without GLX Cloud)",
+            "de": "Eigener Chat-Server (ohne GLX Cloud)"
+          },
+          "size": 3
+        },
+        "_info": {
+          "type": "staticText",
+          "text": {
+            "en": "ioBroker becomes the chat server itself. Phone, iPhone and GLX Chat Windows connect directly to ioBroker. On first opening you create your account in the browser; the bot for ioBroker then sets itself up.",
+            "de": "ioBroker wird selbst zum Chat-Server. Handy, iPhone und GLX Chat Windows verbinden sich direkt mit ioBroker. Beim ersten Öffnen legst du im Browser dein Konto an, danach richtet sich der Bot für ioBroker von selbst ein."
+          },
+          "newLine": true,
+          "xs": 12
+        },
+        "serverAktiv": {
+          "type": "checkbox",
+          "label": {
+            "en": "Switch on own chat server",
+            "de": "Eigenen Chat-Server einschalten"
+          },
+          "newLine": true,
+          "xs": 12,
+          "md": 6
+        },
+        "serverPort": {
+          "type": "port",
+          "label": {
+            "en": "Port of the chat server",
+            "de": "Port des Chat-Servers"
+          },
+          "min": 1,
+          "max": 65535,
+          "hidden": "!data.serverAktiv",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 3
+        },
+        "externeAdresse": {
+          "type": "text",
+          "label": {
+            "en": "External address (e.g. https://chat.mydomain.com)",
+            "de": "Adresse von außen (z. B. https://chat.meinedomain.de)"
+          },
+          "help": {
+            "en": "So the chat also works on the go. Empty = home network only. Guide below.",
+            "de": "Damit der Chat auch unterwegs geht. Leer = nur im Heimnetz. Anleitung unten."
+          },
+          "hidden": "!data.serverAktiv",
+          "xs": 12,
+          "sm": 12,
+          "md": 6
+        },
+        "_pruefen": {
+          "type": "sendTo",
+          "command": "serverPruefen",
+          "jsonData": "{\"adresse\":\"${data.externeAdresse}\"}",
+          "label": {
+            "en": "Reachable from outside?",
+            "de": "Von außen erreichbar?"
+          },
+          "showProcess": true,
+          "variant": "outlined",
+          "hidden": "!data.serverAktiv",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "_pruefHinweis": {
+          "type": "staticText",
+          "text": {
+            "en": "Save first, then check. It checks whether exactly this ioBroker answers at the address.",
+            "de": "Erst speichern, dann prüfen. Geprüft wird, ob genau dieser ioBroker unter der Adresse antwortet."
+          },
+          "newLine": true,
+          "xs": 12,
+          "hidden": "!data.serverAktiv"
+        },
+        "_hA": {
+          "type": "header",
+          "text": {
+            "en": "Make it reachable on the go",
+            "de": "Von unterwegs erreichbar machen"
+          },
+          "size": 4,
+          "hidden": "!data.serverAktiv",
+          "newLine": true
+        },
+        "_wegA": {
+          "type": "staticText",
+          "text": {
+            "en": "Way 1, without own domain (DynDNS): 1. Get a free address, e.g. MyFRITZ! in the FRITZ!Box or DuckDNS. 2. Create a port forwarding for the port above to the IP of ioBroker. 3. Enter the address above, e.g. http://myname.duckdns.org:8096, save, check.",
+            "de": "Weg 1, ohne eigene Domain (DynDNS): 1. Kostenlose Adresse holen, z. B. MyFRITZ! in der FritzBox oder DuckDNS. 2. In der FritzBox eine Portfreigabe für den Port oben auf die IP von ioBroker anlegen. 3. Die Adresse oben eintragen, z. B. http://meinname.duckdns.org:8096, speichern, prüfen."
+          },
+          "newLine": true,
+          "xs": 12,
+          "hidden": "!data.serverAktiv"
+        },
+        "_lA1": {
+          "type": "staticLink",
+          "label": {
+            "en": "DynDNS in the FRITZ!Box",
+            "de": "DynDNS in der FritzBox"
+          },
+          "href": "https://fritz.com/apps/knowledge-base/FRITZ-Box-7590/30_Dynamic-DNS-in-FRITZ-Box-einrichten?market=de-de",
+          "button": true,
+          "variant": "outlined",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "hidden": "!data.serverAktiv"
+        },
+        "_lA2": {
+          "type": "staticLink",
+          "label": {
+            "en": "DuckDNS (free)",
+            "de": "DuckDNS (kostenlos)"
+          },
+          "href": "https://www.duckdns.org/",
+          "button": true,
+          "variant": "outlined",
+          "newLine": false,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "hidden": "!data.serverAktiv"
+        },
+        "_lA3": {
+          "type": "staticLink",
+          "label": {
+            "en": "Port forwarding in the FRITZ!Box",
+            "de": "Portfreigabe in der FritzBox"
+          },
+          "href": "https://www.heise.de/tipps-tricks/Portfreigabe-in-der-FritzBox-so-geht-s-4627499.html",
+          "button": true,
+          "variant": "outlined",
+          "newLine": false,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "hidden": "!data.serverAktiv"
+        },
+        "_wegB": {
+          "type": "staticText",
+          "text": {
+            "en": "Way 2, with own domain (recommended, with https): 1. At your domain provider (e.g. Strato, IONOS) create a subdomain, e.g. chat.mydomain.com. 2. Point it as CNAME to your DynDNS address (or A record to your public IP). 3. In the reverse proxy (e.g. Nginx Proxy Manager) add a proxy host for the subdomain: target http://<ioBroker IP>:<port above>, websockets on, request an SSL certificate. 4. Enter https://chat.mydomain.com above, save, check.",
+            "de": "Weg 2, mit eigener Domain (empfohlen, mit https): 1. Beim Domain-Anbieter (z. B. Strato, IONOS) eine Subdomain anlegen, z. B. chat.meinedomain.de. 2. Als CNAME auf deine DynDNS-Adresse zeigen lassen (oder A-Eintrag auf deine öffentliche IP). 3. Im Reverse-Proxy (z. B. Nginx Proxy Manager) einen Proxy-Host für die Subdomain anlegen: Ziel http://<IP von ioBroker>:<Port oben>, Websockets an, SSL-Zertifikat anfordern. Ohne Proxy: Portfreigabe 443 auf den Proxy. 4. https://chat.meinedomain.de oben eintragen, speichern, prüfen."
+          },
+          "newLine": true,
+          "xs": 12,
+          "hidden": "!data.serverAktiv"
+        },
+        "_lB1": {
+          "type": "staticLink",
+          "label": {
+            "en": "CNAME at Strato",
+            "de": "CNAME bei Strato"
+          },
+          "href": "https://www.strato.de/faq/domains/so-aendern-sie-den-cname-eintrag-fuer-ihre-subdomain/",
+          "button": true,
+          "variant": "outlined",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "hidden": "!data.serverAktiv"
+        },
+        "_lB2": {
+          "type": "staticLink",
+          "label": {
+            "en": "CNAME at IONOS",
+            "de": "CNAME bei IONOS"
+          },
+          "href": "https://www.ionos.de/hilfe/domains/cname-records-fuer-subdomains-konfigurieren/cname-record-fuer-eine-bestehende-subdomain-konfigurieren/",
+          "button": true,
+          "variant": "outlined",
+          "newLine": false,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "hidden": "!data.serverAktiv"
+        },
+        "_lB3": {
+          "type": "staticLink",
+          "label": {
+            "en": "Nginx Proxy Manager",
+            "de": "Nginx Proxy Manager"
+          },
+          "href": "https://nginxproxymanager.com/setup",
+          "button": true,
+          "variant": "outlined",
+          "newLine": false,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "hidden": "!data.serverAktiv"
+        },
+        "_hinweisHttps": {
+          "type": "staticText",
+          "text": {
+            "en": "Important: Port forwarding without a proxy sends everything unencrypted (http). On the go better use way 2 with https. At home the chat always works via the address in \"Instances › link\".",
+            "de": "Wichtig: Eine Portfreigabe ohne Proxy überträgt alles unverschlüsselt (http). Für unterwegs besser Weg 2 mit https. Im Heimnetz geht der Chat immer über die Adresse in „Instanzen › Link“."
+          },
+          "newLine": true,
+          "xs": 12,
+          "hidden": "!data.serverAktiv"
+        }
+      }
+    },
+    "_benutzer": {
+      "type": "panel",
+      "label": {
+        "en": "Users",
+        "de": "Benutzer",
+        "ru": "Пользователи",
+        "pt": "Utilizadores",
+        "nl": "Gebruikers",
+        "fr": "Utilisateurs",
+        "it": "Utenti",
+        "es": "Usuarios",
+        "pl": "Użytkownicy",
+        "uk": "Користувачі",
+        "zh-cn": "用户"
+      },
+      "items": {
+        "password": {
+          "type": "password",
+          "label": {
+            "en": "Password (optional)",
+            "de": "Kennwort (optional)",
+            "ru": "Пароль (необязательно)",
+            "pt": "Palavra-passe (opcional)",
+            "nl": "Wachtwoord (optioneel)",
+            "fr": "Mot de passe (facultatif)",
+            "it": "Password (facoltativa)",
+            "es": "Contraseña (opcional)",
+            "pl": "Hasło (opcjonalnie)",
+            "uk": "Пароль (необов’язково)",
+            "zh-cn": "密码（可选）"
+          },
+          "help": {
+            "en": "Empty = all chat users the bot may reach in the cloud. Otherwise log in with /password <password>",
+            "de": "Leer = alle Chat-Benutzer, die der Bot in der Cloud erreichen darf. Sonst Anmeldung mit /password <Kennwort>",
+            "ru": "Пусто = все пользователи чата, доступные боту в облаке. Иначе вход через /password <пароль>",
+            "pt": "Vazio = todos os utilizadores do chat que o bot pode alcançar na cloud. Caso contrário, entrar com /password <palavra-passe>",
+            "nl": "Leeg = alle chatgebruikers die de bot in de cloud mag bereiken. Anders aanmelden met /password <wachtwoord>",
+            "fr": "Vide = tous les utilisateurs du chat que le bot peut joindre dans le cloud. Sinon connexion avec /password <mot de passe>",
+            "it": "Vuoto = tutti gli utenti della chat che il bot può raggiungere nel cloud. Altrimenti accesso con /password <password>",
+            "es": "Vacío = todos los usuarios del chat a los que el bot puede llegar en la nube. Si no, iniciar sesión con /password <contraseña>",
+            "pl": "Puste = wszyscy użytkownicy czatu, do których bot ma dostęp w chmurze. W przeciwnym razie logowanie przez /password <hasło>",
+            "uk": "Порожньо = усі користувачі чату, доступні боту в хмарі. Інакше вхід через /password <пароль>",
+            "zh-cn": "留空 = 机器人在云中可联系的所有聊天用户。否则用 /password <密码> 登录"
+          },
+          "xs": 12,
+          "md": 6,
+          "repeat": false
+        },
+        "useUsername": {
+          "type": "checkbox",
+          "label": {
+            "en": "Use username instead of first name",
+            "de": "Benutzername statt Vorname verwenden",
+            "ru": "Использовать имя пользователя вместо имени",
+            "pt": "Usar nome de utilizador em vez do primeiro nome",
+            "nl": "Gebruikersnaam gebruiken in plaats van voornaam",
+            "fr": "Utiliser le nom d’utilisateur au lieu du prénom",
+            "it": "Usa il nome utente invece del nome",
+            "es": "Usar nombre de usuario en lugar del nombre",
+            "pl": "Użyj nazwy użytkownika zamiast imienia",
+            "uk": "Використовувати ім’я користувача замість імені",
+            "zh-cn": "使用用户名代替名字"
+          },
+          "xs": 12
+        },
+        "rememberUsers": {
+          "type": "checkbox",
+          "label": {
+            "en": "Remember users",
+            "de": "Benutzer merken",
+            "ru": "Запоминать пользователей",
+            "pt": "Lembrar utilizadores",
+            "nl": "Gebruikers onthouden",
+            "fr": "Mémoriser les utilisateurs",
+            "it": "Ricorda gli utenti",
+            "es": "Recordar usuarios",
+            "pl": "Zapamiętaj użytkowników",
+            "uk": "Запам’ятовувати користувачів",
+            "zh-cn": "记住用户"
+          },
+          "xs": 12
+        },
+        "sendToUsers": {
+          "type": "select",
+          "label": {
+            "en": "Messages without recipient go to",
+            "de": "Nachrichten ohne Empfänger gehen an",
+            "ru": "Сообщения без получателя отправляются",
+            "pt": "Mensagens sem destinatário vão para",
+            "nl": "Berichten zonder ontvanger gaan naar",
+            "fr": "Les messages sans destinataire vont à",
+            "it": "I messaggi senza destinatario vanno a",
+            "es": "Los mensajes sin destinatario van a",
+            "pl": "Wiadomości bez odbiorcy trafiają do",
+            "uk": "Повідомлення без отримувача надсилаються",
+            "zh-cn": "没有收件人的消息发送给"
+          },
+          "options": [
+            {
+              "value": "all",
+              "label": {
+                "en": "all logged-in users",
+                "de": "alle angemeldeten Benutzer",
+                "ru": "всех вошедших пользователей",
+                "pt": "todos os utilizadores com sessão iniciada",
+                "nl": "alle aangemelde gebruikers",
+                "fr": "tous les utilisateurs connectés",
+                "it": "tutti gli utenti connessi",
+                "es": "todos los usuarios conectados",
+                "pl": "wszystkich zalogowanych użytkowników",
+                "uk": "усіх користувачів, що увійшли",
+                "zh-cn": "所有已登录用户"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "nobody",
+                "de": "niemanden",
+                "ru": "никому",
+                "pt": "ninguém",
+                "nl": "niemand",
+                "fr": "personne",
+                "it": "nessuno",
+                "es": "nadie",
+                "pl": "nikogo",
+                "uk": "нікому",
+                "zh-cn": "无人"
+              }
+            }
+          ],
+          "xs": 12,
+          "md": 6
+        },
+        "startMessage": {
+          "type": "checkbox",
+          "label": {
+            "en": "Send message on start",
+            "de": "Beim Start Nachricht senden",
+            "ru": "Отправлять сообщение при запуске",
+            "pt": "Enviar mensagem ao iniciar",
+            "nl": "Bericht sturen bij starten",
+            "fr": "Envoyer un message au démarrage",
+            "it": "Invia messaggio all’avvio",
+            "es": "Enviar mensaje al iniciar",
+            "pl": "Wyślij wiadomość przy starcie",
+            "uk": "Надсилати повідомлення під час запуску",
+            "zh-cn": "启动时发送消息"
+          },
+          "xs": 12,
+          "md": 4
+        },
+        "startText": {
+          "type": "text",
+          "label": {
+            "en": "Start text",
+            "de": "Text beim Start",
+            "ru": "Текст при запуске",
+            "pt": "Texto ao iniciar",
+            "nl": "Tekst bij starten",
+            "fr": "Texte au démarrage",
+            "it": "Testo all’avvio",
+            "es": "Texto al iniciar",
+            "pl": "Tekst przy starcie",
+            "uk": "Текст під час запуску",
+            "zh-cn": "启动时的文本"
+          },
+          "hidden": "!data.startMessage",
+          "xs": 12,
+          "md": 8
+        },
+        "stopMessage": {
+          "type": "checkbox",
+          "label": {
+            "en": "Send message on stop",
+            "de": "Beim Beenden Nachricht senden",
+            "ru": "Отправлять сообщение при остановке",
+            "pt": "Enviar mensagem ao parar",
+            "nl": "Bericht sturen bij stoppen",
+            "fr": "Envoyer un message à l’arrêt",
+            "it": "Invia messaggio all’arresto",
+            "es": "Enviar mensaje al detener",
+            "pl": "Wyślij wiadomość przy zatrzymaniu",
+            "uk": "Надсилати повідомлення під час зупинки",
+            "zh-cn": "停止时发送消息"
+          },
+          "xs": 12,
+          "md": 4
+        },
+        "stopText": {
+          "type": "text",
+          "label": {
+            "en": "Stop text",
+            "de": "Text beim Beenden",
+            "ru": "Текст при остановке",
+            "pt": "Texto ao parar",
+            "nl": "Tekst bij stoppen",
+            "fr": "Texte à l’arrêt",
+            "it": "Testo all’arresto",
+            "es": "Texto al detener",
+            "pl": "Tekst przy zatrzymaniu",
+            "uk": "Текст під час зупинки",
+            "zh-cn": "停止时的文本"
+          },
+          "hidden": "!data.stopMessage",
+          "xs": 12,
+          "md": 8
+        }
+      }
+    },
+    "_empfang": {
+      "type": "panel",
+      "label": {
+        "en": "Receiving",
+        "de": "Empfang",
+        "ru": "Приём",
+        "pt": "Receção",
+        "nl": "Ontvangen",
+        "fr": "Réception",
+        "it": "Ricezione",
+        "es": "Recepción",
+        "pl": "Odbiór",
+        "uk": "Отримання",
+        "zh-cn": "接收"
+      },
+      "items": {
+        "saveFiles": {
+          "type": "checkbox",
+          "label": {
+            "en": "Save received pictures, files and voice messages",
+            "de": "Empfangene Bilder, Dateien und Sprachnachrichten speichern",
+            "ru": "Сохранять полученные изображения, файлы и голосовые сообщения",
+            "pt": "Guardar imagens, ficheiros e mensagens de voz recebidos",
+            "nl": "Ontvangen afbeeldingen, bestanden en spraakberichten opslaan",
+            "fr": "Enregistrer les images, fichiers et messages vocaux reçus",
+            "it": "Salva immagini, file e messaggi vocali ricevuti",
+            "es": "Guardar imágenes, archivos y mensajes de voz recibidos",
+            "pl": "Zapisuj odebrane obrazy, pliki i wiadomości głosowe",
+            "uk": "Зберігати отримані зображення, файли та голосові повідомлення",
+            "zh-cn": "保存收到的图片、文件和语音消息"
+          },
+          "xs": 12
+        },
+        "saveFilesPath": {
+          "type": "text",
+          "label": {
+            "en": "Folder (empty = data folder of the instance)",
+            "de": "Ordner (leer = Datenordner der Instanz)",
+            "ru": "Папка (пусто = папка данных экземпляра)",
+            "pt": "Pasta (vazio = pasta de dados da instância)",
+            "nl": "Map (leeg = gegevensmap van de instantie)",
+            "fr": "Dossier (vide = dossier de données de l’instance)",
+            "it": "Cartella (vuoto = cartella dati dell’istanza)",
+            "es": "Carpeta (vacío = carpeta de datos de la instancia)",
+            "pl": "Folder (puste = folder danych instancji)",
+            "uk": "Тека (порожньо = тека даних екземпляра)",
+            "zh-cn": "文件夹（留空 = 实例的数据文件夹）"
+          },
+          "hidden": "!data.saveFiles",
+          "xs": 12,
+          "md": 8
+        },
+        "deleteFilesDays": {
+          "type": "number",
+          "min": 0,
+          "label": {
+            "en": "Delete saved files after (days, 0 = never)",
+            "de": "Gespeicherte Dateien löschen nach (Tage, 0 = nie)",
+            "ru": "Удалять сохранённые файлы через (дней, 0 = никогда)",
+            "pt": "Apagar ficheiros guardados após (dias, 0 = nunca)",
+            "nl": "Opgeslagen bestanden verwijderen na (dagen, 0 = nooit)",
+            "fr": "Supprimer les fichiers enregistrés après (jours, 0 = jamais)",
+            "it": "Elimina i file salvati dopo (giorni, 0 = mai)",
+            "es": "Borrar archivos guardados tras (días, 0 = nunca)",
+            "pl": "Usuń zapisane pliki po (dni, 0 = nigdy)",
+            "uk": "Видаляти збережені файли через (днів, 0 = ніколи)",
+            "zh-cn": "保存的文件在多少天后删除（0 = 从不）"
+          },
+          "hidden": "!data.saveFiles",
+          "xs": 12,
+          "md": 4
+        },
+        "storeRawRequest": {
+          "type": "checkbox",
+          "label": {
+            "en": "Store raw data (requestRaw, botSendRaw)",
+            "de": "Rohdaten speichern (requestRaw, botSendRaw)",
+            "ru": "Сохранять необработанные данные (requestRaw, botSendRaw)",
+            "pt": "Guardar dados brutos (requestRaw, botSendRaw)",
+            "nl": "Ruwe gegevens opslaan (requestRaw, botSendRaw)",
+            "fr": "Enregistrer les données brutes (requestRaw, botSendRaw)",
+            "it": "Salva i dati grezzi (requestRaw, botSendRaw)",
+            "es": "Guardar datos sin procesar (requestRaw, botSendRaw)",
+            "pl": "Zapisuj surowe dane (requestRaw, botSendRaw)",
+            "uk": "Зберігати сирі дані (requestRaw, botSendRaw)",
+            "zh-cn": "保存原始数据（requestRaw、botSendRaw）"
+          },
+          "xs": 12
+        },
+        "allowStates": {
+          "type": "checkbox",
+          "label": {
+            "en": "Allow /state command (read and set states)",
+            "de": "Befehl /state erlauben (Datenpunkte lesen und schalten)",
+            "ru": "Разрешить команду /state (чтение и запись состояний)",
+            "pt": "Permitir o comando /state (ler e definir estados)",
+            "nl": "Opdracht /state toestaan (states lezen en zetten)",
+            "fr": "Autoriser la commande /state (lire et modifier les états)",
+            "it": "Consenti il comando /state (leggere e impostare stati)",
+            "es": "Permitir el comando /state (leer y cambiar estados)",
+            "pl": "Zezwól na polecenie /state (odczyt i ustawianie stanów)",
+            "uk": "Дозволити команду /state (читання та запис станів)",
+            "zh-cn": "允许 /state 命令（读取和设置状态）"
+          },
+          "xs": 12
+        },
+        "text2command": {
+          "type": "instance",
+          "adapter": "text2command",
+          "allowDeactivate": true,
+          "label": {
+            "en": "text2command instance",
+            "de": "text2command-Instanz",
+            "ru": "Экземпляр text2command",
+            "pt": "Instância text2command",
+            "nl": "text2command-instantie",
+            "fr": "Instance text2command",
+            "it": "Istanza text2command",
+            "es": "Instancia de text2command",
+            "pl": "Instancja text2command",
+            "uk": "Екземпляр text2command",
+            "zh-cn": "text2command 实例"
+          },
+          "xs": 12,
+          "md": 6
+        },
+        "answerTimeoutSec": {
+          "type": "number",
+          "min": 5,
+          "label": {
+            "en": "Timeout for questions (ask, seconds)",
+            "de": "Zeitlimit für Fragen (ask, Sekunden)",
+            "ru": "Тайм-аут для вопросов (ask, секунды)",
+            "pt": "Tempo limite para perguntas (ask, segundos)",
+            "nl": "Tijdslimiet voor vragen (ask, seconden)",
+            "fr": "Délai pour les questions (ask, secondes)",
+            "it": "Limite di tempo per le domande (ask, secondi)",
+            "es": "Tiempo límite para preguntas (ask, segundos)",
+            "pl": "Limit czasu na pytania (ask, sekundy)",
+            "uk": "Обмеження часу для запитань (ask, секунди)",
+            "zh-cn": "提问超时（ask，秒）"
+          },
+          "xs": 12,
+          "md": 6
+        }
+      }
+    },
+    "_tastatur": {
+      "type": "panel",
+      "label": {
+        "en": "Keyboard",
+        "de": "Tastatur",
+        "ru": "Клавиатура",
+        "pt": "Teclado",
+        "nl": "Toetsenbord",
+        "fr": "Clavier",
+        "it": "Tastiera",
+        "es": "Teclado",
+        "pl": "Klawiatura",
+        "uk": "Клавіатура",
+        "zh-cn": "键盘"
+      },
+      "items": {
+        "_h": {
+          "type": "header",
+          "text": {
+            "en": "Easy-Keyboard",
+            "de": "Easy-Keyboard",
+            "ru": "Easy-Keyboard",
+            "pt": "Easy-Keyboard",
+            "nl": "Easy-Keyboard",
+            "fr": "Easy-Keyboard",
+            "it": "Easy-Keyboard",
+            "es": "Easy-Keyboard",
+            "pl": "Easy-Keyboard",
+            "uk": "Easy-Keyboard",
+            "zh-cn": "Easy-Keyboard"
+          },
+          "size": 3
+        },
+        "keyboard": {
+          "type": "text",
+          "label": {
+            "en": "Command for the keyboard",
+            "de": "Befehl für die Tastatur",
+            "ru": "Команда для клавиатуры",
+            "pt": "Comando para o teclado",
+            "nl": "Opdracht voor het toetsenbord",
+            "fr": "Commande pour le clavier",
+            "it": "Comando per la tastiera",
+            "es": "Comando para el teclado",
+            "pl": "Polecenie klawiatury",
+            "uk": "Команда для клавіатури",
+            "zh-cn": "键盘命令"
+          },
+          "help": {
+            "en": "e.g. /cmds. Shows every state switched on with the GLX Chat gear as a button",
+            "de": "z. B. /cmds. Zeigt jeden Datenpunkt, der beim Zahnrad „GLX Chat“ eingeschaltet ist, als Button",
+            "ru": "например, /cmds. Показывает каждое состояние, включённое шестерёнкой GLX Chat, как кнопку",
+            "pt": "p. ex. /cmds. Mostra cada estado ativado na engrenagem GLX Chat como botão",
+            "nl": "bijv. /cmds. Toont elke state die bij het tandwiel GLX Chat is ingeschakeld als knop",
+            "fr": "p. ex. /cmds. Affiche chaque état activé avec l’engrenage GLX Chat comme bouton",
+            "it": "ad es. /cmds. Mostra come pulsante ogni stato attivato con l’ingranaggio GLX Chat",
+            "es": "p. ej. /cmds. Muestra como botón cada estado activado con el engranaje GLX Chat",
+            "pl": "np. /cmds. Pokazuje jako przycisk każdy stan włączony kołem zębatym GLX Chat",
+            "uk": "наприклад, /cmds. Показує кожен стан, увімкнений шестернею GLX Chat, як кнопку",
+            "zh-cn": "例如 /cmds。将在 GLX Chat 齿轮中启用的每个状态显示为按钮"
+          },
+          "xs": 12,
+          "md": 6
+        },
+        "easyButtons": {
+          "type": "number",
+          "min": 1,
+          "max": 8,
+          "label": {
+            "en": "Buttons per row",
+            "de": "Buttons pro Zeile",
+            "ru": "Кнопок в строке",
+            "pt": "Botões por linha",
+            "nl": "Knoppen per rij",
+            "fr": "Boutons par ligne",
+            "it": "Pulsanti per riga",
+            "es": "Botones por fila",
+            "pl": "Przycisków w wierszu",
+            "uk": "Кнопок у рядку",
+            "zh-cn": "每行按钮数"
+          },
+          "xs": 12,
+          "md": 3
+        }
+      }
+    }
+  }
+}

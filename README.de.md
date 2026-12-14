@@ -93,7 +93,7 @@ Support: **info@glx-tools.de**
 
 ## 📄 Lizenz
 
-Copyright © 2026 GLX Tools – Gordon Lehmann.
+Copyright © 2026 Dreamworld GLX Tools (https://glx-tools.de)
 Kostenlos und quelloffen unter der MIT-Lizenz. Das fertige Paket findest du bei den Releases.
 
 ---

@@ -1,0 +1,49 @@
+{
+  "name": "iobroker.glx-chat",
+  "version": "0.3.0",
+  "description": "ioBroker GLX Chat: Chat der GLX Cloud wie Telegram",
+  "author": "Dreamworld GLX Tools <info@glx-tools.de>",
+  "homepage": "https://glx-tools.de",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dreamdancer100/ioBroker.glx-chat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dreamdancer100/ioBroker.glx-chat/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ioBroker",
+    "glx",
+    "cloud",
+    "chat",
+    "bot"
+  ],
+  "main": "main.js",
+  "files": [
+    "admin/",
+    "chatweb/",
+    "lib/",
+    "main.js",
+    "io-package.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.2.3",
+    "better-sqlite3": "^11.7.0",
+    "busboy": "^1.6.0"
+  },
+  "scripts": {
+    "test": "npm run test:package",
+    "test:package": "mocha test/package --exit",
+    "test:integration": "mocha test/integration --exit"
+  },
+  "devDependencies": {
+    "@iobroker/testing": "^6.3.4",
+    "mocha": "^12.0.3"
+  }
+}

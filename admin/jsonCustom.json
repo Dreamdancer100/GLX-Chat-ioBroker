@@ -1,0 +1,247 @@
+{
+  "i18n": false,
+  "type": "panel",
+  "items": {
+    "enabled": {
+      "type": "checkbox",
+      "label": {
+        "en": "Enabled",
+        "de": "Aktiviert",
+        "ru": "Включено",
+        "pt": "Ativado",
+        "nl": "Ingeschakeld",
+        "fr": "Activé",
+        "it": "Attivato",
+        "es": "Activado",
+        "pl": "Włączone",
+        "uk": "Увімкнено",
+        "zh-cn": "已启用"
+      },
+      "xs": 12,
+      "newLine": true
+    },
+    "alias": {
+      "type": "text",
+      "label": {
+        "en": "Name in the chat",
+        "de": "Name im Chat",
+        "ru": "Имя в чате",
+        "pt": "Nome no chat",
+        "nl": "Naam in de chat",
+        "fr": "Nom dans le chat",
+        "it": "Nome nella chat",
+        "es": "Nombre en el chat",
+        "pl": "Nazwa w czacie",
+        "uk": "Назва в чаті",
+        "zh-cn": "聊天中的名称"
+      },
+      "help": {
+        "en": "Empty = name of the state",
+        "de": "Leer = Name des Datenpunkts",
+        "ru": "Пусто = имя состояния",
+        "pt": "Vazio = nome do estado",
+        "nl": "Leeg = naam van de state",
+        "fr": "Vide = nom de l’état",
+        "it": "Vuoto = nome dello stato",
+        "es": "Vacío = nombre del estado",
+        "pl": "Puste = nazwa stanu",
+        "uk": "Порожньо = назва стану",
+        "zh-cn": "留空 = 状态名称"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 6,
+      "newLine": true
+    },
+    "buttons": {
+      "type": "number",
+      "min": 0,
+      "max": 6,
+      "label": {
+        "en": "Buttons per row (0 = default)",
+        "de": "Buttons pro Zeile (0 = Standard)",
+        "ru": "Кнопок в строке (0 = по умолчанию)",
+        "pt": "Botões por linha (0 = padrão)",
+        "nl": "Knoppen per rij (0 = standaard)",
+        "fr": "Boutons par ligne (0 = par défaut)",
+        "it": "Pulsanti per riga (0 = predefinito)",
+        "es": "Botones por fila (0 = predeterminado)",
+        "pl": "Przycisków w wierszu (0 = domyślnie)",
+        "uk": "Кнопок у рядку (0 = типово)",
+        "zh-cn": "每行按钮数（0 = 默认）"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 6
+    },
+    "readOnly": {
+      "type": "checkbox",
+      "label": {
+        "en": "Read only",
+        "de": "Nur lesen",
+        "ru": "Только чтение",
+        "pt": "Só leitura",
+        "nl": "Alleen lezen",
+        "fr": "Lecture seule",
+        "it": "Sola lettura",
+        "es": "Solo lectura",
+        "pl": "Tylko odczyt",
+        "uk": "Лише читання",
+        "zh-cn": "只读"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 4,
+      "newLine": true
+    },
+    "writeOnly": {
+      "type": "checkbox",
+      "label": {
+        "en": "Do not show value",
+        "de": "Wert nicht anzeigen",
+        "ru": "Не показывать значение",
+        "pt": "Não mostrar o valor",
+        "nl": "Waarde niet tonen",
+        "fr": "Ne pas afficher la valeur",
+        "it": "Non mostrare il valore",
+        "es": "No mostrar el valor",
+        "pl": "Nie pokazuj wartości",
+        "uk": "Не показувати значення",
+        "zh-cn": "不显示数值"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 4
+    },
+    "report": {
+      "type": "checkbox",
+      "label": {
+        "en": "Report changes",
+        "de": "Änderungen melden",
+        "ru": "Сообщать об изменениях",
+        "pt": "Comunicar alterações",
+        "nl": "Wijzigingen melden",
+        "fr": "Signaler les changements",
+        "it": "Segnala le modifiche",
+        "es": "Avisar de cambios",
+        "pl": "Zgłaszaj zmiany",
+        "uk": "Повідомляти про зміни",
+        "zh-cn": "报告变化"
+      },
+      "help": {
+        "en": "Sends a message to the chat when the value changes (confirmed values only)",
+        "de": "Schickt eine Nachricht in den Chat, wenn sich der Wert ändert (nur bestätigte Werte)",
+        "ru": "Отправляет сообщение в чат при изменении значения (только подтверждённые значения)",
+        "pt": "Envia uma mensagem para o chat quando o valor muda (só valores confirmados)",
+        "nl": "Stuurt een bericht naar de chat als de waarde verandert (alleen bevestigde waarden)",
+        "fr": "Envoie un message dans le chat quand la valeur change (valeurs confirmées uniquement)",
+        "it": "Invia un messaggio nella chat quando il valore cambia (solo valori confermati)",
+        "es": "Envía un mensaje al chat cuando cambia el valor (solo valores confirmados)",
+        "pl": "Wysyła wiadomość do czatu, gdy wartość się zmieni (tylko potwierdzone wartości)",
+        "uk": "Надсилає повідомлення в чат, коли значення змінюється (лише підтверджені значення)",
+        "zh-cn": "值变化时向聊天发送消息（仅已确认的值）"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 4,
+      "newLine": true
+    },
+    "onlyTrue": {
+      "type": "checkbox",
+      "label": {
+        "en": "Report only true",
+        "de": "Nur true melden",
+        "ru": "Сообщать только true",
+        "pt": "Comunicar só true",
+        "nl": "Alleen true melden",
+        "fr": "Signaler uniquement true",
+        "it": "Segnala solo true",
+        "es": "Avisar solo true",
+        "pl": "Zgłaszaj tylko true",
+        "uk": "Повідомляти лише true",
+        "zh-cn": "仅报告 true"
+      },
+      "hidden": "!data.enabled || !data.report",
+      "xs": 12,
+      "md": 4
+    },
+    "onCommand": {
+      "type": "text",
+      "label": {
+        "en": "Command for ON",
+        "de": "Befehl für EIN",
+        "ru": "Команда для ВКЛ",
+        "pt": "Comando para LIGAR",
+        "nl": "Opdracht voor AAN",
+        "fr": "Commande pour MARCHE",
+        "it": "Comando per ACCESO",
+        "es": "Comando para ENCENDER",
+        "pl": "Polecenie dla WŁ",
+        "uk": "Команда для УВІМК",
+        "zh-cn": "开启命令"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 6,
+      "newLine": true
+    },
+    "offCommand": {
+      "type": "text",
+      "label": {
+        "en": "Command for OFF",
+        "de": "Befehl für AUS",
+        "ru": "Команда для ВЫКЛ",
+        "pt": "Comando para DESLIGAR",
+        "nl": "Opdracht voor UIT",
+        "fr": "Commande pour ARRÊT",
+        "it": "Comando per SPENTO",
+        "es": "Comando para APAGAR",
+        "pl": "Polecenie dla WYŁ",
+        "uk": "Команда для ВИМК",
+        "zh-cn": "关闭命令"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 6
+    },
+    "onStatus": {
+      "type": "text",
+      "label": {
+        "en": "Text for ON",
+        "de": "Text für EIN",
+        "ru": "Текст для ВКЛ",
+        "pt": "Texto para LIGADO",
+        "nl": "Tekst voor AAN",
+        "fr": "Texte pour MARCHE",
+        "it": "Testo per ACCESO",
+        "es": "Texto para ENCENDIDO",
+        "pl": "Tekst dla WŁ",
+        "uk": "Текст для УВІМК",
+        "zh-cn": "开启文本"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 6,
+      "newLine": true
+    },
+    "offStatus": {
+      "type": "text",
+      "label": {
+        "en": "Text for OFF",
+        "de": "Text für AUS",
+        "ru": "Текст для ВЫКЛ",
+        "pt": "Texto para DESLIGADO",
+        "nl": "Tekst voor UIT",
+        "fr": "Texte pour ARRÊT",
+        "it": "Testo per SPENTO",
+        "es": "Texto para APAGADO",
+        "pl": "Tekst dla WYŁ",
+        "uk": "Текст для ВИМК",
+        "zh-cn": "关闭文本"
+      },
+      "hidden": "!data.enabled",
+      "xs": 12,
+      "md": 6
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "require": [],
+  "watch_files": [
+    "!./**/*.js"
+  ]
+}

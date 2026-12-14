@@ -1,0 +1,580 @@
+{
+  "common": {
+    "name": "glx-chat",
+    "version": "0.3.0",
+    "news": {
+      "0.3.0": {
+        "en": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "de": "Neu: Eigener Chat-Server – GLX Chat läuft ganz ohne GLX Cloud direkt in ioBroker (Port 8096). Konto im Browser anlegen, der Bot für ioBroker richtet sich selbst ein. Anleitung „Von unterwegs erreichbar machen“ (DynDNS oder eigene Domain) mit Links und Prüf-Button.",
+        "ru": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "pt": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "nl": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "fr": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "it": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "es": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "pl": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "uk": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
+        "zh-cn": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button."
+      },
+      "0.2.5": {
+        "de": "Bot-Schlüssel in den Einstellungen anzeigbar und kopierbar (Auge-Symbol).",
+        "en": "Bot key can be shown and copied in the settings (eye icon).",
+        "ru": "Bot key can be shown and copied in the settings (eye icon).",
+        "pt": "Bot key can be shown and copied in the settings (eye icon).",
+        "nl": "Bot key can be shown and copied in the settings (eye icon).",
+        "fr": "Bot key can be shown and copied in the settings (eye icon).",
+        "it": "Bot key can be shown and copied in the settings (eye icon).",
+        "es": "Bot key can be shown and copied in the settings (eye icon).",
+        "pl": "Bot key can be shown and copied in the settings (eye icon).",
+        "uk": "Bot key can be shown and copied in the settings (eye icon).",
+        "zh-cn": "Bot key can be shown and copied in the settings (eye icon)."
+      },
+      "0.2.4": {
+        "de": "Bot übernehmen behält den vorhandenen Schlüssel, andere Programme mit diesem Bot bleiben verbunden. Schritte ohne Nummern.",
+        "en": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "ru": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "pt": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "nl": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "fr": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "it": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "es": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "pl": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "uk": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
+        "zh-cn": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers."
+      },
+      "0.2.3": {
+        "en": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "de": "Bot einrichten: Wer nur die Homepage-Adresse einträgt (z. B. deinname.de), wird automatisch zur GLX Cloud unter cloud.deinname.de geführt. Verständliche Meldung, wenn keine GLX Cloud gefunden wird.",
+        "ru": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "pt": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "nl": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "fr": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "it": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "es": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "pl": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "uk": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
+        "zh-cn": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found."
+      },
+      "0.2.2": {
+        "en": "Set up the bot without copying a key: sign in with GLX Chat, choose a bot or create a new one. The address is tidied up automatically (missing https://, pasted twice).",
+        "de": "Bot einrichten ohne Schlüssel kopieren: mit GLX Chat anmelden, Bot wählen oder neu anlegen. Die Adresse wird automatisch bereinigt (fehlendes https://, doppelt eingefügt).",
+        "ru": "Настройка бота без копирования ключа: вход через GLX Chat, выбор или создание бота. Адрес исправляется автоматически.",
+        "pt": "Configurar o bot sem copiar chave: entrar com GLX Chat, escolher ou criar um bot. O endereço é corrigido automaticamente.",
+        "nl": "Bot instellen zonder sleutel te kopiëren: aanmelden met GLX Chat, bot kiezen of nieuw aanmaken. Het adres wordt automatisch opgeschoond.",
+        "fr": "Configurer le bot sans copier de clé : se connecter avec GLX Chat, choisir ou créer un bot. L’adresse est corrigée automatiquement.",
+        "it": "Configurare il bot senza copiare la chiave: accedi con GLX Chat, scegli o crea un bot. L’indirizzo viene corretto automaticamente.",
+        "es": "Configurar el bot sin copiar la clave: inicia sesión con GLX Chat, elige o crea un bot. La dirección se corrige sola.",
+        "pl": "Konfiguracja bota bez kopiowania klucza: zaloguj się przez GLX Chat, wybierz lub utwórz bota. Adres jest poprawiany automatycznie.",
+        "uk": "Налаштування бота без копіювання ключа: вхід через GLX Chat, вибір або створення бота. Адреса виправляється автоматично.",
+        "zh-cn": "无需复制密钥即可设置机器人：使用 GLX Chat 登录，选择或新建机器人。地址会自动整理。"
+      },
+      "0.2.1": {
+        "en": "Menus also reach users who have never written to the bot",
+        "de": "Menüs kommen auch bei Benutzern an, die dem Bot noch nie geschrieben haben",
+        "ru": "Меню доходят и до пользователей, которые ещё не писали боту",
+        "pt": "Os menus chegam também a utilizadores que nunca escreveram ao bot",
+        "nl": "Menu’s bereiken ook gebruikers die de bot nog nooit schreven",
+        "fr": "Les menus atteignent aussi les utilisateurs qui n’ont jamais écrit au bot",
+        "it": "I menu raggiungono anche gli utenti che non hanno mai scritto al bot",
+        "es": "Los menús llegan también a usuarios que nunca escribieron al bot",
+        "pl": "Menu docierają też do użytkowników, którzy nigdy nie pisali do bota",
+        "uk": "Меню надходять і користувачам, які ще не писали боту",
+        "zh-cn": "菜单也能送达从未给机器人发过消息的用户"
+      },
+      "0.2.0": {
+        "en": "Works with GLX Chat in GLX Cloud (bot keys from My bots), Easy-Keyboard with the GLX Chat gear on states, all texts in 11 languages",
+        "de": "Arbeitet mit GLX Chat in der GLX Cloud (Bot-Schlüssel aus Meine Bots), Easy-Keyboard über das Zahnrad GLX Chat an Datenpunkten, alle Texte in 11 Sprachen",
+        "ru": "Работает с GLX Chat в GLX Cloud (ключи ботов из «Мои боты»), Easy-Keyboard через шестерёнку GLX Chat у состояний, все тексты на 11 языках",
+        "pt": "Funciona com o GLX Chat na GLX Cloud (chaves de bot em Os meus bots), Easy-Keyboard com a engrenagem GLX Chat nos estados, todos os textos em 11 idiomas",
+        "nl": "Werkt met GLX Chat in GLX Cloud (botsleutels uit Mijn bots), Easy-Keyboard via het tandwiel GLX Chat bij states, alle teksten in 11 talen",
+        "fr": "Fonctionne avec GLX Chat dans GLX Cloud (clés de bot dans Mes bots), Easy-Keyboard via l’engrenage GLX Chat sur les états, tous les textes en 11 langues",
+        "it": "Funziona con GLX Chat in GLX Cloud (chiavi bot da I miei bot), Easy-Keyboard con l’ingranaggio GLX Chat sugli stati, tutti i testi in 11 lingue",
+        "es": "Funciona con GLX Chat en GLX Cloud (claves de bot en Mis bots), Easy-Keyboard con el engranaje GLX Chat en los estados, todos los textos en 11 idiomas",
+        "pl": "Działa z GLX Chat w GLX Cloud (klucze botów z Moje boty), Easy-Keyboard przez koło zębate GLX Chat przy stanach, wszystkie teksty w 11 językach",
+        "uk": "Працює з GLX Chat у GLX Cloud (ключі ботів з «Мої боти»), Easy-Keyboard через шестерню GLX Chat біля станів, усі тексти 11 мовами",
+        "zh-cn": "可与 GLX Cloud 中的 GLX Chat 配合使用（机器人密钥来自“我的机器人”），通过状态上的 GLX Chat 齿轮使用 Easy-Keyboard，所有文本支持 11 种语言"
+      }
+    },
+    "titleLang": {
+      "en": "GLX Chat",
+      "de": "GLX Chat",
+      "ru": "GLX Chat",
+      "pt": "GLX Chat",
+      "nl": "GLX Chat",
+      "fr": "GLX Chat",
+      "it": "GLX Chat",
+      "es": "GLX Chat",
+      "pl": "GLX Chat",
+      "uk": "GLX Chat",
+      "zh-cn": "GLX Chat"
+    },
+    "desc": {
+      "en": "Connect ioBroker with the chat of GLX Cloud: messages, pictures, files, buttons and commands",
+      "de": "ioBroker mit dem Chat der GLX Cloud verbinden: Nachrichten, Bilder, Dateien, Buttons und Befehle",
+      "ru": "Подключение ioBroker к чату GLX Cloud: сообщения, изображения, файлы, кнопки и команды",
+      "pt": "Ligar o ioBroker ao chat da GLX Cloud: mensagens, imagens, ficheiros, botões e comandos",
+      "nl": "ioBroker verbinden met de chat van GLX Cloud: berichten, afbeeldingen, bestanden, knoppen en opdrachten",
+      "fr": "Relier ioBroker au chat de GLX Cloud : messages, images, fichiers, boutons et commandes",
+      "it": "Collega ioBroker alla chat di GLX Cloud: messaggi, immagini, file, pulsanti e comandi",
+      "es": "Conecta ioBroker con el chat de GLX Cloud: mensajes, imágenes, archivos, botones y comandos",
+      "pl": "Połącz ioBroker z czatem GLX Cloud: wiadomości, obrazy, pliki, przyciski i polecenia",
+      "uk": "Підключення ioBroker до чату GLX Cloud: повідомлення, зображення, файли, кнопки та команди",
+      "zh-cn": "将 ioBroker 连接到 GLX Cloud 的聊天：消息、图片、文件、按钮和命令"
+    },
+    "authors": [
+      "Dreamworld GLX Tools <info@glx-tools.de>"
+    ],
+    "keywords": [
+      "glx",
+      "cloud",
+      "chat",
+      "messenger",
+      "bot",
+      "telegram"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "glx-chat.png",
+    "enabled": true,
+    "readme": "https://github.com/Dreamdancer100/ioBroker.glx-chat/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 3,
+    "mode": "daemon",
+    "type": "messaging",
+    "compact": true,
+    "connectionType": "cloud",
+    "dataSource": "push",
+    "messagebox": true,
+    "adminUI": {
+      "config": "json",
+      "custom": "json"
+    },
+    "supportedMessages": {
+      "help": true
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.19"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.0.23"
+      }
+    ],
+    "supportCustoms": true,
+    "localLinks": {
+      "_default": {
+        "link": "%chatLink%",
+        "name": {
+          "en": "GLX Chat",
+          "de": "GLX Chat"
+        },
+        "color": "#2f8cff"
+      }
+    },
+    "extIcon": "https://raw.githubusercontent.com/Dreamdancer100/ioBroker.glx-chat/main/admin/glx-chat.png"
+  },
+  "native": {
+    "url": "",
+    "botKey": "",
+    "pollTimeout": 50,
+    "password": "",
+    "useUsername": true,
+    "rememberUsers": true,
+    "sendToUsers": "all",
+    "saveFiles": false,
+    "saveFilesPath": "",
+    "deleteFilesDays": 0,
+    "storeRawRequest": true,
+    "allowStates": false,
+    "text2command": "",
+    "startMessage": true,
+    "startText": "",
+    "stopMessage": false,
+    "stopText": "",
+    "answerTimeoutSec": 60,
+    "language": "",
+    "keyboard": "/cmds",
+    "easyButtons": 3,
+    "botWahl": "",
+    "botName": "",
+    "botInfo": "",
+    "kontoStand": "",
+    "serverAktiv": false,
+    "serverPort": 8096,
+    "externeAdresse": "",
+    "chatLink": ""
+  },
+  "encryptedNative": [
+    "botKey",
+    "password"
+  ],
+  "protectedNative": [
+    "botKey",
+    "password"
+  ],
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Mit GLX Cloud verbunden",
+          "en": "Connected to GLX Cloud"
+        },
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate",
+      "type": "channel",
+      "common": {
+        "name": {
+          "de": "Kommunikation",
+          "en": "Communication"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.request",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Letzte Nachricht [Name]Text",
+          "en": "Last message [name]text"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestChatId",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Chat-ID der letzten Nachricht",
+          "en": "Chat ID of last message"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestMessageId",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Nachrichten-ID der letzten Nachricht",
+          "en": "Message ID of last message"
+        },
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestUserId",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Benutzer-ID der letzten Nachricht",
+          "en": "User ID of last message"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestThreadId",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Thema-ID der letzten Nachricht",
+          "en": "Thread ID of last message"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestRaw",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Letztes Update als JSON",
+          "en": "Last update as JSON"
+        },
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestLocation",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Empfangener Standort",
+          "en": "Received location"
+        },
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestLocationLive",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Live-Standort aktiv",
+          "en": "Live location active"
+        },
+        "type": "boolean",
+        "role": "indicator",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestLocationHeading",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Bewegungsrichtung (Grad)",
+          "en": "Heading (degrees)"
+        },
+        "type": "number",
+        "role": "value.direction",
+        "read": true,
+        "write": false,
+        "def": null,
+        "unit": "°"
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.requestLocationAccuracy",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Genauigkeit (m)",
+          "en": "Accuracy (m)"
+        },
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": null,
+        "unit": "m"
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.pathFile",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Pfad der zuletzt gespeicherten Datei",
+          "en": "Path of last saved file"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.response",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Senden (Text, @name Text oder JSON)",
+          "en": "Send (text, @name text or JSON)"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.responseSilent",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Senden ohne Ton",
+          "en": "Send silently"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.responseJson",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Senden als JSON",
+          "en": "Send as JSON"
+        },
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": true,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.botSendChatId",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Chat-ID der letzten Bot-Nachricht",
+          "en": "Chat ID of last bot message"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.botSendMessageId",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Nachrichten-ID der letzten Bot-Nachricht",
+          "en": "Message ID of last bot message"
+        },
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.botSendRaw",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Letzte Bot-Nachricht als JSON",
+          "en": "Last bot message as JSON"
+        },
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.users",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Bekannte Benutzer (JSON)",
+          "en": "Known users (JSON)"
+        },
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.chats",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Bekannte Chats und Gruppen (JSON)",
+          "en": "Known chats and groups (JSON)"
+        },
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    },
+    {
+      "_id": "communicate.menuAction",
+      "type": "state",
+      "common": {
+        "name": {
+          "de": "Letzte Menü-Aktion (für GLX Chat Menü)",
+          "en": "Last menu action (for GLX Chat Menu)"
+        },
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": null
+      },
+      "native": {}
+    }
+  ]
+}
