@@ -61,7 +61,7 @@ Each instance gets its own bot, for example for home, Proxmox and 3D printer. Th
 
 ## 🧩 System requirements
 
-- ioBroker (js-controller 5 or newer) and a GLX Cloud server with the Chat module or the adapter’s built-in chat server
+- ioBroker (Node.js 22 or newer, js-controller 6.0.11 or newer, admin 7.6.20 or newer) and a GLX Cloud server with the Chat module or the adapter’s built-in chat server
 
 ---
 
@@ -83,8 +83,8 @@ Support: **info@glx-tools.de**
 - [GLX Chat cloud module](https://github.com/Dreamdancer100/GLX-Cloud-Server/blob/main/Module/Chat/README.md) – the messenger in your GLX Cloud
 - [GLX Chat Windows](https://github.com/Dreamdancer100/GLX-Chat-Windows) – own program for Windows
 - [GLX Chat Android](https://github.com/Dreamdancer100/GLX-Chat-Android) – the phone app
-- [GLX Chat ioBroker adapter](https://github.com/Dreamdancer100/GLX-Chat-ioBroker) – smart home and built-in chat server
-- [GLX Chat Menu](https://github.com/Dreamdancer100/GLX-Chat-Menue-ioBroker) – button menus with editor for ioBroker
+- [GLX Chat ioBroker adapter](https://github.com/Dreamdancer100/ioBroker.glx-chat) – smart home and built-in chat server
+- [GLX Chat Menu](https://github.com/Dreamdancer100/ioBroker.glx-chat-menue) – button menus with editor for ioBroker
 - [GLX Chat Relay](https://github.com/Dreamdancer100/GLX-Chat-Relay) – nodes for Node-RED
 
 🔎 [All GLX programs on GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
@@ -96,30 +96,34 @@ Support: **info@glx-tools.de**
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.3.0
+### 0.3.1 (2026-12-15)
+- Maintenance release for the ioBroker repository: requires Node.js 22, js-controller 6.0.11 and admin 7.6.20 or newer. Timers are managed by the adapter, settings page available in all languages.
+
+### 0.3.0 (2026-12-14)
 - New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide "Make it reachable on the go" (DynDNS or own domain) with links and a check button.
 
-### 0.2.5
-- Bot key can be shown and copied in the settings (eye icon).
-
-### 0.2.4
-- Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.
-
-### 0.2.3
-- Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.
-
-### 0.2.2
-- Set up the bot without copying a key: sign in with GLX Chat, choose a bot or create a new one. The address is tidied up automatically (missing https://, pasted twice).
-
-### 0.2.1
-- Menus also reach users who have never written to the bot
-
-### 0.2.0
-- Works with GLX Chat in GLX Cloud (bot keys from My bots), Easy-Keyboard with the GLX Chat gear on states, all texts in 11 languages
-
 ## License
-Copyright © 2026 Dreamworld GLX Tools (https://glx-tools.de)
-Free and open source under the MIT License. The ready-made package is available with the releases.
+MIT License
+
+Copyright (c) 2026 Dreamworld GLX Tools <info@glx-tools.de>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ---
 

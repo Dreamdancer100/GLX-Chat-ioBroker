@@ -1,98 +1,33 @@
 {
   "common": {
     "name": "glx-chat",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "news": {
+      "0.3.1": {
+        "en": "Maintenance release for the ioBroker repository: requires Node.js 22, js-controller 6.0.11 and admin 7.6.20 or newer. Timers are managed by the adapter, settings page available in all languages.",
+        "de": "Wartungsversion für das ioBroker-Repository: benötigt Node.js 22, js-controller 6.0.11 und Admin 7.6.20 oder neuer. Timer werden vom Adapter verwaltet, Einstellungsseite in allen Sprachen.",
+        "ru": "Сервисный выпуск для репозитория ioBroker: требуется Node.js 22, js-controller 6.0.11 и admin 7.6.20 или новее. Таймеры управляются адаптером, страница настроек доступна на всех языках.",
+        "pt": "Versão de manutenção para o repositório ioBroker: requer Node.js 22, js-controller 6.0.11 e admin 7.6.20 ou mais recente. Os temporizadores são geridos pelo adaptador, página de configurações em todos os idiomas.",
+        "nl": "Onderhoudsversie voor de ioBroker-repository: vereist Node.js 22, js-controller 6.0.11 en admin 7.6.20 of nieuwer. Timers worden door de adapter beheerd, instellingenpagina in alle talen.",
+        "fr": "Version de maintenance pour le dépôt ioBroker : nécessite Node.js 22, js-controller 6.0.11 et admin 7.6.20 ou plus récent. Les minuteries sont gérées par l'adaptateur, page de paramètres dans toutes les langues.",
+        "it": "Versione di manutenzione per il repository ioBroker: richiede Node.js 22, js-controller 6.0.11 e admin 7.6.20 o successivi. I timer sono gestiti dall'adattatore, pagina delle impostazioni in tutte le lingue.",
+        "es": "Versión de mantenimiento para el repositorio de ioBroker: requiere Node.js 22, js-controller 6.0.11 y admin 7.6.20 o posterior. Los temporizadores los gestiona el adaptador, página de ajustes en todos los idiomas.",
+        "pl": "Wydanie serwisowe dla repozytorium ioBroker: wymaga Node.js 22, js-controller 6.0.11 i admin 7.6.20 lub nowszych. Timery są zarządzane przez adapter, strona ustawień we wszystkich językach.",
+        "uk": "Сервісний випуск для репозиторію ioBroker: потрібні Node.js 22, js-controller 6.0.11 та admin 7.6.20 або новіші. Таймери керуються адаптером, сторінка налаштувань доступна всіма мовами.",
+        "zh-cn": "ioBroker 存储库维护版本：需要 Node.js 22、js-controller 6.0.11 和 admin 7.6.20 或更高版本。计时器由适配器管理，设置页面支持所有语言。"
+      },
       "0.3.0": {
         "en": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
         "de": "Neu: Eigener Chat-Server – GLX Chat läuft ganz ohne GLX Cloud direkt in ioBroker (Port 8096). Konto im Browser anlegen, der Bot für ioBroker richtet sich selbst ein. Anleitung „Von unterwegs erreichbar machen“ (DynDNS oder eigene Domain) mit Links und Prüf-Button.",
-        "ru": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
-        "pt": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
-        "nl": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
-        "fr": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
-        "it": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
-        "es": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
-        "pl": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
-        "uk": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button.",
-        "zh-cn": "New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide \"Make it reachable on the go\" (DynDNS or own domain) with links and a check button."
-      },
-      "0.2.5": {
-        "de": "Bot-Schlüssel in den Einstellungen anzeigbar und kopierbar (Auge-Symbol).",
-        "en": "Bot key can be shown and copied in the settings (eye icon).",
-        "ru": "Bot key can be shown and copied in the settings (eye icon).",
-        "pt": "Bot key can be shown and copied in the settings (eye icon).",
-        "nl": "Bot key can be shown and copied in the settings (eye icon).",
-        "fr": "Bot key can be shown and copied in the settings (eye icon).",
-        "it": "Bot key can be shown and copied in the settings (eye icon).",
-        "es": "Bot key can be shown and copied in the settings (eye icon).",
-        "pl": "Bot key can be shown and copied in the settings (eye icon).",
-        "uk": "Bot key can be shown and copied in the settings (eye icon).",
-        "zh-cn": "Bot key can be shown and copied in the settings (eye icon)."
-      },
-      "0.2.4": {
-        "de": "Bot übernehmen behält den vorhandenen Schlüssel, andere Programme mit diesem Bot bleiben verbunden. Schritte ohne Nummern.",
-        "en": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "ru": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "pt": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "nl": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "fr": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "it": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "es": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "pl": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "uk": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers.",
-        "zh-cn": "Taking over a bot keeps its existing key, other programs using it stay connected. Steps without numbers."
-      },
-      "0.2.3": {
-        "en": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "de": "Bot einrichten: Wer nur die Homepage-Adresse einträgt (z. B. deinname.de), wird automatisch zur GLX Cloud unter cloud.deinname.de geführt. Verständliche Meldung, wenn keine GLX Cloud gefunden wird.",
-        "ru": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "pt": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "nl": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "fr": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "it": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "es": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "pl": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "uk": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found.",
-        "zh-cn": "Bot setup: entering just the homepage address (e.g. yourname.com) automatically finds the GLX Cloud at cloud.yourname.com. Clear message when no GLX Cloud is found."
-      },
-      "0.2.2": {
-        "en": "Set up the bot without copying a key: sign in with GLX Chat, choose a bot or create a new one. The address is tidied up automatically (missing https://, pasted twice).",
-        "de": "Bot einrichten ohne Schlüssel kopieren: mit GLX Chat anmelden, Bot wählen oder neu anlegen. Die Adresse wird automatisch bereinigt (fehlendes https://, doppelt eingefügt).",
-        "ru": "Настройка бота без копирования ключа: вход через GLX Chat, выбор или создание бота. Адрес исправляется автоматически.",
-        "pt": "Configurar o bot sem copiar chave: entrar com GLX Chat, escolher ou criar um bot. O endereço é corrigido automaticamente.",
-        "nl": "Bot instellen zonder sleutel te kopiëren: aanmelden met GLX Chat, bot kiezen of nieuw aanmaken. Het adres wordt automatisch opgeschoond.",
-        "fr": "Configurer le bot sans copier de clé : se connecter avec GLX Chat, choisir ou créer un bot. L’adresse est corrigée automatiquement.",
-        "it": "Configurare il bot senza copiare la chiave: accedi con GLX Chat, scegli o crea un bot. L’indirizzo viene corretto automaticamente.",
-        "es": "Configurar el bot sin copiar la clave: inicia sesión con GLX Chat, elige o crea un bot. La dirección se corrige sola.",
-        "pl": "Konfiguracja bota bez kopiowania klucza: zaloguj się przez GLX Chat, wybierz lub utwórz bota. Adres jest poprawiany automatycznie.",
-        "uk": "Налаштування бота без копіювання ключа: вхід через GLX Chat, вибір або створення бота. Адреса виправляється автоматично.",
-        "zh-cn": "无需复制密钥即可设置机器人：使用 GLX Chat 登录，选择或新建机器人。地址会自动整理。"
-      },
-      "0.2.1": {
-        "en": "Menus also reach users who have never written to the bot",
-        "de": "Menüs kommen auch bei Benutzern an, die dem Bot noch nie geschrieben haben",
-        "ru": "Меню доходят и до пользователей, которые ещё не писали боту",
-        "pt": "Os menus chegam também a utilizadores que nunca escreveram ao bot",
-        "nl": "Menu’s bereiken ook gebruikers die de bot nog nooit schreven",
-        "fr": "Les menus atteignent aussi les utilisateurs qui n’ont jamais écrit au bot",
-        "it": "I menu raggiungono anche gli utenti che non hanno mai scritto al bot",
-        "es": "Los menús llegan también a usuarios que nunca escribieron al bot",
-        "pl": "Menu docierają też do użytkowników, którzy nigdy nie pisali do bota",
-        "uk": "Меню надходять і користувачам, які ще не писали боту",
-        "zh-cn": "菜单也能送达从未给机器人发过消息的用户"
-      },
-      "0.2.0": {
-        "en": "Works with GLX Chat in GLX Cloud (bot keys from My bots), Easy-Keyboard with the GLX Chat gear on states, all texts in 11 languages",
-        "de": "Arbeitet mit GLX Chat in der GLX Cloud (Bot-Schlüssel aus Meine Bots), Easy-Keyboard über das Zahnrad GLX Chat an Datenpunkten, alle Texte in 11 Sprachen",
-        "ru": "Работает с GLX Chat в GLX Cloud (ключи ботов из «Мои боты»), Easy-Keyboard через шестерёнку GLX Chat у состояний, все тексты на 11 языках",
-        "pt": "Funciona com o GLX Chat na GLX Cloud (chaves de bot em Os meus bots), Easy-Keyboard com a engrenagem GLX Chat nos estados, todos os textos em 11 idiomas",
-        "nl": "Werkt met GLX Chat in GLX Cloud (botsleutels uit Mijn bots), Easy-Keyboard via het tandwiel GLX Chat bij states, alle teksten in 11 talen",
-        "fr": "Fonctionne avec GLX Chat dans GLX Cloud (clés de bot dans Mes bots), Easy-Keyboard via l’engrenage GLX Chat sur les états, tous les textes en 11 langues",
-        "it": "Funziona con GLX Chat in GLX Cloud (chiavi bot da I miei bot), Easy-Keyboard con l’ingranaggio GLX Chat sugli stati, tutti i testi in 11 lingue",
-        "es": "Funciona con GLX Chat en GLX Cloud (claves de bot en Mis bots), Easy-Keyboard con el engranaje GLX Chat en los estados, todos los textos en 11 idiomas",
-        "pl": "Działa z GLX Chat w GLX Cloud (klucze botów z Moje boty), Easy-Keyboard przez koło zębate GLX Chat przy stanach, wszystkie teksty w 11 językach",
-        "uk": "Працює з GLX Chat у GLX Cloud (ключі ботів з «Мої боти»), Easy-Keyboard через шестерню GLX Chat біля станів, усі тексти 11 мовами",
-        "zh-cn": "可与 GLX Cloud 中的 GLX Chat 配合使用（机器人密钥来自“我的机器人”），通过状态上的 GLX Chat 齿轮使用 Easy-Keyboard，所有文本支持 11 种语言"
+        "ru": "Новое: собственный чат-сервер – GLX Chat работает без GLX Cloud прямо в ioBroker (порт 8096). Создайте учётную запись в браузере, бот для ioBroker настраивается сам. Руководство «Доступ из любого места» (DynDNS или свой домен) со ссылками и кнопкой проверки.",
+        "pt": "Novo: servidor de chat próprio – o GLX Chat funciona sem GLX Cloud diretamente no ioBroker (porta 8096). Crie a sua conta no navegador, o bot para o ioBroker configura-se sozinho. Guia \"Acessível em qualquer lugar\" (DynDNS ou domínio próprio) com links e botão de verificação.",
+        "nl": "Nieuw: eigen chatserver – GLX Chat draait zonder GLX Cloud direct in ioBroker (poort 8096). Maak je account aan in de browser, de bot voor ioBroker stelt zichzelf in. Handleiding \"Onderweg bereikbaar maken\" (DynDNS of eigen domein) met links en een controleknop.",
+        "fr": "Nouveau : serveur de chat intégré – GLX Chat fonctionne sans GLX Cloud directement dans ioBroker (port 8096). Créez votre compte dans le navigateur, le bot pour ioBroker se configure tout seul. Guide « Accessible en déplacement » (DynDNS ou domaine propre) avec liens et bouton de vérification.",
+        "it": "Novità: server di chat proprio – GLX Chat funziona senza GLX Cloud direttamente in ioBroker (porta 8096). Crea il tuo account nel browser, il bot per ioBroker si configura da solo. Guida \"Raggiungibile in mobilità\" (DynDNS o dominio proprio) con link e pulsante di verifica.",
+        "es": "Nuevo: servidor de chat propio – GLX Chat funciona sin GLX Cloud directamente en ioBroker (puerto 8096). Crea tu cuenta en el navegador, el bot para ioBroker se configura solo. Guía \"Accesible desde cualquier lugar\" (DynDNS o dominio propio) con enlaces y botón de comprobación.",
+        "pl": "Nowość: własny serwer czatu – GLX Chat działa bez GLX Cloud bezpośrednio w ioBroker (port 8096). Załóż konto w przeglądarce, bot dla ioBroker konfiguruje się sam. Poradnik „Dostęp w drodze” (DynDNS lub własna domena) z linkami i przyciskiem sprawdzania.",
+        "uk": "Нове: власний чат-сервер – GLX Chat працює без GLX Cloud прямо в ioBroker (порт 8096). Створіть обліковий запис у браузері, бот для ioBroker налаштовується сам. Посібник «Доступ у дорозі» (DynDNS або власний домен) з посиланнями та кнопкою перевірки.",
+        "zh-cn": "新增：自带聊天服务器 – GLX Chat 无需 GLX Cloud，直接在 ioBroker 中运行（端口 8096）。在浏览器中创建账户，ioBroker 的机器人会自动设置。附带链接和检查按钮的“外出时访问”指南（DynDNS 或自有域名）。"
       }
     },
     "titleLang": {
@@ -157,12 +92,12 @@
     },
     "dependencies": [
       {
-        "js-controller": ">=5.0.19"
+        "js-controller": ">=6.0.11"
       }
     ],
     "globalDependencies": [
       {
-        "admin": ">=7.0.23"
+        "admin": ">=7.6.20"
       }
     ],
     "supportCustoms": true,
@@ -265,8 +200,7 @@
         "type": "string",
         "role": "text",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -281,8 +215,7 @@
         "type": "string",
         "role": "text",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -297,8 +230,7 @@
         "type": "number",
         "role": "value",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -313,8 +245,7 @@
         "type": "string",
         "role": "text",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -329,8 +260,7 @@
         "type": "string",
         "role": "text",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -345,8 +275,7 @@
         "type": "string",
         "role": "json",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -361,8 +290,7 @@
         "type": "string",
         "role": "json",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -394,7 +322,6 @@
         "role": "value.direction",
         "read": true,
         "write": false,
-        "def": null,
         "unit": "°"
       },
       "native": {}
@@ -411,7 +338,6 @@
         "role": "value",
         "read": true,
         "write": false,
-        "def": null,
         "unit": "m"
       },
       "native": {}
@@ -427,8 +353,7 @@
         "type": "string",
         "role": "text",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -443,8 +368,7 @@
         "type": "string",
         "role": "text",
         "read": true,
-        "write": true,
-        "def": null
+        "write": true
       },
       "native": {}
     },
@@ -459,8 +383,7 @@
         "type": "string",
         "role": "text",
         "read": true,
-        "write": true,
-        "def": null
+        "write": true
       },
       "native": {}
     },
@@ -475,8 +398,7 @@
         "type": "string",
         "role": "json",
         "read": true,
-        "write": true,
-        "def": null
+        "write": true
       },
       "native": {}
     },
@@ -491,8 +413,7 @@
         "type": "string",
         "role": "text",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -507,8 +428,7 @@
         "type": "number",
         "role": "value",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -523,8 +443,7 @@
         "type": "string",
         "role": "json",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -539,8 +458,7 @@
         "type": "string",
         "role": "json",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -555,8 +473,7 @@
         "type": "string",
         "role": "json",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     },
@@ -571,8 +488,7 @@
         "type": "string",
         "role": "json",
         "read": true,
-        "write": false,
-        "def": null
+        "write": false
       },
       "native": {}
     }

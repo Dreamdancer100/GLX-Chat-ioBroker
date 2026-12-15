@@ -115,7 +115,7 @@ async function tun(fn) { try { return await fn(); } catch (f) { meldung(f.messag
 function meldung(text, art = 'ok', dauer = 3800) {
 	let w = $('.meldungen'); if (!w) { w = document.createElement('div'); w.className = 'meldungen'; document.body.appendChild(w); }
 	const m = document.createElement('div'); m.className = 'meldung ' + art; m.innerHTML = `${ic(art === 'fehler' ? 'info' : 'haken')}<span>${esc(text)}</span>`;
-	w.appendChild(m); setTimeout(() => m.remove(), dauer);
+	w.appendChild(m); window.setTimeout(() => m.remove(), dauer);
 }
 function farbeAus(text) { let h = 0; for (const c of String(text)) h = (h * 31 + c.codePointAt(0)) >>> 0; return `hsl(${h % 360} 55% 48%)`; }
 function kuerzel(name) { const t = String(name || '?').trim().split(/\s+/); return esc(((t[0] || '?')[0] + (t[1] ? t[1][0] : '')).toUpperCase()); }
@@ -274,10 +274,10 @@ document.addEventListener('touchstart', e => {
 	const z = e.target.closest('.zeile[data-id], .ceintrag[data-chat]');
 	if (!z || e.touches.length !== 1) return;
 	const p = e.touches[0];
-	druck = { z, x: p.clientX, y: p.clientY, uhr: setTimeout(() => { druck.lang = true; if (z.dataset.id) nachrichtMenue(+z.dataset.id, druck.x, druck.y); else chatMenue(+z.dataset.chat, druck.x, druck.y); }, 520) };
+	druck = { z, x: p.clientX, y: p.clientY, uhr: window.setTimeout(() => { druck.lang = true; if (z.dataset.id) nachrichtMenue(+z.dataset.id, druck.x, druck.y); else chatMenue(+z.dataset.chat, druck.x, druck.y); }, 520) };
 }, { passive: true });
-document.addEventListener('touchmove', e => { if (druck && e.touches[0] && Math.hypot(e.touches[0].clientX - druck.x, e.touches[0].clientY - druck.y) > 10) { clearTimeout(druck.uhr); druck = null; } }, { passive: true });
-document.addEventListener('touchend', e => { if (druck) { clearTimeout(druck.uhr); if (druck.lang) e.preventDefault(); druck = null; } });
+document.addEventListener('touchmove', e => { if (druck && e.touches[0] && Math.hypot(e.touches[0].clientX - druck.x, e.touches[0].clientY - druck.y) > 10) { window.clearTimeout(druck.uhr); druck = null; } }, { passive: true });
+document.addEventListener('touchend', e => { if (druck) { window.clearTimeout(druck.uhr); if (druck.lang) e.preventDefault(); druck = null; } });
 
 /* ================================================================== Menüs und Fenster */
 function menue(punkte, x, y, schnell = null) {
@@ -297,7 +297,7 @@ function menue(punkte, x, y, schnell = null) {
 	const weg = e => { if (!m.contains(e.target)) { m.remove(); zu(); } };
 	const taste = e => { if (e.key === 'Escape') { m.remove(); zu(); } };
 	const zu = () => { document.removeEventListener('mousedown', weg, true); document.removeEventListener('touchstart', weg, true); document.removeEventListener('keydown', taste, true); };
-	setTimeout(() => { document.addEventListener('mousedown', weg, true); document.addEventListener('touchstart', weg, true); document.addEventListener('keydown', taste, true); }, 0);
+	window.setTimeout(() => { document.addEventListener('mousedown', weg, true); document.addEventListener('touchstart', weg, true); document.addEventListener('keydown', taste, true); }, 0);
 	m.querySelector('button')?.focus({ preventScroll: true });
 	return m;
 }
@@ -322,7 +322,7 @@ function fenster(titel, inhalt, knoepfe = [], opt = {}) {
 			opt.klick?.(e, d);
 		});
 		opt.fertig?.(d);
-		setTimeout(() => (d.querySelector('[autofocus]') || d.querySelector('input,textarea'))?.focus(), 30);
+		window.setTimeout(() => (d.querySelector('[autofocus]') || d.querySelector('input,textarea'))?.focus(), 30);
 	});
 }
 const frage = (titel, text, ja, gefahr = false) => fenster(titel, `<p>${esc(text)}</p>`, [{ text: T('Abbrechen'), art: 'leise', wert: false }, { text: ja, art: gefahr ? 'gefahr' : '', wert: true }]);
@@ -369,7 +369,7 @@ async function taktSchleife() {
 			if (r.ereignisse.length) await ereignisse(r.ereignisse);
 		} catch (f) {
 			if (f.status === 401) { meldung(T('Bitte in GLX Cloud neu anmelden.'), 'fehler', 8000); break; }
-			taktFehler++; await new Promise(z => setTimeout(z, Math.min(30000, 1500 * taktFehler)));
+			taktFehler++; await new Promise(z => window.setTimeout(z, Math.min(30000, 1500 * taktFehler)));
 		}
 	}
 	taktLaeuft = false;
@@ -377,7 +377,7 @@ async function taktSchleife() {
 let listeNeu = null;
 // Profilbilder ändern sich in der Cloud ohne Ereignis: Liste alle 5 Minuten und beim Zurückkehren auffrischen
 async function listeAuffrischen() { if (!Z.geladen) return; const c = await api('chats').catch(() => null); if (c) { Z.chats = c; listeZeichnen(); } }
-setInterval(() => { if (!document.hidden) listeAuffrischen(); }, 300000);
+window.setInterval(() => { if (!document.hidden) listeAuffrischen(); }, 300000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) listeAuffrischen(); });
 async function ereignisse(liste) {
 	let verlaufNeu = false, liste2 = false, tastatur = false;
@@ -391,7 +391,7 @@ async function ereignisse(liste) {
 		if (e.art === 'neu' && e.daten) for (const k of [...Z.tippen.keys()]) if (k.startsWith(e.chat + ':')) Z.tippen.delete(k);
 	}
 	if (verlaufNeu || tastatur) await verlaufAktualisieren();
-	if (liste2) { clearTimeout(listeNeu); listeNeu = setTimeout(async () => { const c = await tun(() => api('chats')); if (c) { Z.chats = c; listeZeichnen(); ungelesenMelden(); } }, verlaufNeu ? 0 : 150); }
+	if (liste2) { window.clearTimeout(listeNeu); listeNeu = window.setTimeout(async () => { const c = await tun(() => api('chats')); if (c) { Z.chats = c; listeZeichnen(); ungelesenMelden(); } }, verlaufNeu ? 0 : 150); }
 }
 function tonSpielen(chat) {
 	const c = Z.chats.find(x => x.id === chat);
@@ -403,7 +403,7 @@ const HOST = window.chrome?.webview || window.webkit?.messageHandlers?.glx || wi
 const hostSenden = d => { try { if (window.chrome?.webview) window.chrome.webview.postMessage(d); else if (window.GLXAndroid) window.GLXAndroid.post(JSON.stringify(d)); else window.webkit?.messageHandlers?.glx?.postMessage(d); } catch { } };
 /* GLX Chat Android: App meldet ihr ntfy-Thema an (Push auch wenn die App zu ist) und erfährt den ntfy-Server */
 window.glxAppPush = async (topic, name, mitInhalt) => {
-	for (let i = 0; i < 40 && !Z.ich; i++) await new Promise(r => setTimeout(r, 250));
+	for (let i = 0; i < 40 && !Z.ich; i++) await new Promise(r => window.setTimeout(r, 250));
 	if (!Z.ich) return '';
 	await api('pushNtfy', { topic, name: name || 'Android', ohne_inhalt: !mitInhalt });
 	return Z.ntfy || '';
@@ -578,7 +578,7 @@ function tippenZeigen() {
 	unterZeile();
 	const t = $('.tippt'); if (t && Z.verlauf) { const l = [...Z.tippen.values()].filter(x => x.chat === Z.offen && x.bis > Date.now()); t.textContent = l.length && Z.verlauf.chat.art === 'gruppe' ? l.map(x => x.name).join(', ') + ' ' + aktionText(l[0].aktion) : ''; }
 	listeTippen();
-	clearTimeout(tippUhr); tippUhr = setTimeout(() => { for (const [k, x] of Z.tippen) if (x.bis <= Date.now()) Z.tippen.delete(k); unterZeile(); const t2 = $('.tippt'); if (t2) t2.textContent = ''; listeTippen(); }, 6200);
+	window.clearTimeout(tippUhr); tippUhr = window.setTimeout(() => { for (const [k, x] of Z.tippen) if (x.bis <= Date.now()) Z.tippen.delete(k); unterZeile(); const t2 = $('.tippt'); if (t2) t2.textContent = ''; listeTippen(); }, 6200);
 }
 function listeTippen() {
 	for (const e of $$('.ceintrag[data-chat]')) {
@@ -650,8 +650,8 @@ function gelesenMelden() {
 	const letzte = v.nachrichten[v.nachrichten.length - 1].id;
 	const c = Z.chats.find(x => x.id === Z.offen);
 	if (c && (c.ungelesen || 0) === 0 && (c.gelesen || 0) >= letzte) return;
-	clearTimeout(gelesenUhr);
-	gelesenUhr = setTimeout(() => { api('gelesen', { chat: Z.offen, id: letzte }).catch(() => { }); if (c) { c.ungelesen = 0; c.gelesen = letzte; listeZeichnen(); } }, 300);
+	window.clearTimeout(gelesenUhr);
+	gelesenUhr = window.setTimeout(() => { api('gelesen', { chat: Z.offen, id: letzte }).catch(() => { }); if (c) { c.ungelesen = 0; c.gelesen = letzte; listeZeichnen(); } }, 300);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) gelesenMelden(); });
 
@@ -736,7 +736,7 @@ function springen(id) {
 	const z = $(`.zeile[data-id="${id}"]`);
 	if (!z) { chatOeffnen(Z.offen, id); return; }
 	z.scrollIntoView({ block: 'center', behavior: 'smooth' });
-	z.classList.add('markiert'); setTimeout(() => z.classList.remove('markiert'), 1800);
+	z.classList.add('markiert'); window.setTimeout(() => z.classList.remove('markiert'), 1800);
 }
 
 /* ------------------------------------------------------------------ Tastatur (Bot-Menü / Antworttastatur) */
@@ -888,11 +888,11 @@ async function aufnahmeStart() {
 	const teile = [], welle = [];
 	const ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = ctx.createAnalyser(); an.fftSize = 256; ctx.createMediaStreamSource(strom).connect(an);
 	const puffer = new Uint8Array(an.frequencyBinCount);
-	Z.aufnahme = { rec, strom, ctx, start: Date.now(), welle, uhr: setInterval(() => { an.getByteTimeDomainData(puffer); let m = 0; for (const v of puffer) m = Math.max(m, Math.abs(v - 128)); welle.push(Math.min(100, Math.round(m * 1.6))); const s = Math.floor((Date.now() - Z.aufnahme.start) / 1000); const z = $('.aufnahme-zeile b'); if (z) z.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 250) };
+	Z.aufnahme = { rec, strom, ctx, start: Date.now(), welle, uhr: window.setInterval(() => { an.getByteTimeDomainData(puffer); let m = 0; for (const v of puffer) m = Math.max(m, Math.abs(v - 128)); welle.push(Math.min(100, Math.round(m * 1.6))); const s = Math.floor((Date.now() - Z.aufnahme.start) / 1000); const z = $('.aufnahme-zeile b'); if (z) z.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 250) };
 	rec.ondataavailable = e => { if (e.data.size) teile.push(e.data); };
 	rec.onstop = async () => {
 		strom.getTracks().forEach(t => t.stop()); ctx.close().catch(() => { });
-		const a = Z.aufnahme; Z.aufnahme = null; clearInterval(a.uhr); eingabeZeichnen();
+		const a = Z.aufnahme; Z.aufnahme = null; window.clearInterval(a.uhr); eingabeZeichnen();
 		if (!a.senden) return;
 		const dauer = Math.round((Date.now() - a.start) / 1000); if (dauer < 1) return;
 		const endung = (rec.mimeType || '').includes('ogg') ? 'ogg' : (rec.mimeType || '').includes('mp4') ? 'm4a' : 'webm';
@@ -944,10 +944,10 @@ function emojiAuswahl(anker, waehlen) {
 		const b = x.target.closest('[data-e]'); if (!b) return;
 		const em = b.dataset.e; waehlen(em);
 		const l = [em, ...(Z.einst.emoji_zuletzt || []).filter(y => y !== em)].slice(0, 32); Z.einst.emoji_zuletzt = l;
-		clearTimeout(emojiMerken); emojiMerken = setTimeout(() => api('einstellungen', { setzen: { emoji_zuletzt: l } }).catch(() => { }), 1500);
+		window.clearTimeout(emojiMerken); emojiMerken = window.setTimeout(() => api('einstellungen', { setzen: { emoji_zuletzt: l } }).catch(() => { }), 1500);
 	});
 	const weg = x => { if (!e.contains(x.target) && x.target !== anker && !anker.contains(x.target)) { e.remove(); document.removeEventListener('mousedown', weg, true); } };
-	setTimeout(() => document.addEventListener('mousedown', weg, true), 0);
+	window.setTimeout(() => document.addEventListener('mousedown', weg, true), 0);
 }
 let emojiMerken = null;
 function einfuegen(t, text) {
@@ -961,7 +961,7 @@ const SCHNELL = ['👍', '❤️', '😂', '😮', '😢', '🙏', '🔥', '👏
 function nachrichtFinden(id) { return Z.verlauf?.nachrichten.find(n => n.id === id); }
 /* Dateien nacheinander laden: Browser und WebView lassen mehrere Downloads auf einmal oft nur einmal zu */
 function ladeDateien(liste) {
-	liste.forEach((a, i) => setTimeout(() => { const l = document.createElement('a'); l.href = a.url + '?dl=1'; l.download = a.name || ''; document.body.appendChild(l); l.click(); l.remove(); }, i * 700));
+	liste.forEach((a, i) => window.setTimeout(() => { const l = document.createElement('a'); l.href = a.url + '?dl=1'; l.download = a.name || ''; document.body.appendChild(l); l.click(); l.remove(); }, i * 700));
 	if (liste.length > 1) hostSenden({ glx: 'chat', m: 'dateien', liste: liste.map(a => ({ url: new URL(a.url + '?dl=1', location.href).href, name: a.name || '' })) });
 }
 function nachrichtMenue(id, x, y, ziel) {
@@ -1046,7 +1046,7 @@ async function schalter(id, was, an) { await tun(() => api('schalter', { chat: i
 async function exportieren(id) {
 	const r = await tun(() => api('export', { chat: id })); if (!r) return;
 	const b = new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' });
-	const u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = `GLX-Chat-${String(r.name).replace(/[^\w\-]+/g, '_')}.json`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+	const u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = `GLX-Chat-${String(r.name).replace(/[^\w\-]+/g, '_')}.json`; document.body.appendChild(l); l.click(); l.remove(); window.setTimeout(() => URL.revokeObjectURL(u), 4000);
 }
 async function verlaufLeeren(id) {
 	if (!(await frage(T('Verlauf leeren'), T('Alle Nachrichten in diesem Chat werden für dich ausgeblendet.'), T('Leeren'), true))) return;
@@ -1080,9 +1080,9 @@ async function neuerChatFenster() {
 		fertig: d => { let uhr = 0; $('#nsuche', d).addEventListener('input', e => {
 			const roh = e.target.value.trim(), q = roh.toLowerCase().replace(/^@/, '');
 			$$('[data-wer]:not(.mailtreffer)', d).forEach(x => x.hidden = !x.textContent.toLowerCase().includes(q));
-			clearTimeout(uhr); $('#nmail', d).innerHTML = '';
+			window.clearTimeout(uhr); $('#nmail', d).innerHTML = '';
 			if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(roh)) return;
-			uhr = setTimeout(async () => {
+			uhr = window.setTimeout(async () => {
 				const r = await tun(() => api('suchen', { q: roh })); if (!r || $('#nsuche', d).value.trim() !== roh) return;
 				$('#nmail', d).innerHTML = r.length ? r.map(b => `<div class="liste-abschnitt">${esc(T('Gefunden'))}</div><div class="person mailtreffer" data-wer="${esc(b.t)}">${bildHtml(b, 'mini')}<div class="wer">${esc(b.name)}<small>@${esc(b.username)}</small></div></div>`).join('')
 					: `<div class="karte" style="margin:8px 0"><p class="hinweis" style="margin:0 0 8px">${esc(T('Niemand in dieser Cloud hat diese E-Mail-Adresse.'))}</p>${Z.ich.rolle === 'verwalter' ? knopf(T('Per E-Mail einladen'), 'senden', `data-n="mail" data-mail="${esc(roh)}"`) : `<p class="hinweis" style="margin:0">${esc(T('Bitte den Verwalter der Cloud, die Person einzuladen.'))}</p>`}</div>`;
@@ -1368,7 +1368,7 @@ document.addEventListener('keydown', e => {
 	if (e.target.closest?.('.ceintrag') && e.key === 'Enter') chatOeffnen(+e.target.closest('.ceintrag').dataset.chat);
 	if (e.key === 'Escape' && Z.auswahl.size) { Z.auswahl.clear(); auswahlLeiste(); verlaufZeichnen(false); }
 });
-document.addEventListener('input', e => { if (e.target.id === 'lsuche') { Z.suche = e.target.value; listeZeichnen(); clearTimeout(sucheUhr); sucheUhr = setTimeout(globaleSuche, 400); } });
+document.addEventListener('input', e => { if (e.target.id === 'lsuche') { Z.suche = e.target.value; listeZeichnen(); window.clearTimeout(sucheUhr); sucheUhr = window.setTimeout(globaleSuche, 400); } });
 let sucheUhr = null;
 // Auswahl per Klick, wenn bereits Nachrichten gewählt sind
 document.addEventListener('click', e => {
@@ -1447,7 +1447,7 @@ async function einladungPruefen() {
 	Z.chats = await api('chats'); chatOeffnen(r.chat);
 }
 addEventListener('beforeunload', () => entwurfSpeichern());
-setInterval(() => { const vl = $('.verlauf'); if (vl && Z.verlauf) $$('.blase .fuss', vl).length; }, 60000);
+window.setInterval(() => { const vl = $('.verlauf'); if (vl && Z.verlauf) $$('.blase .fuss', vl).length; }, 60000);
 
 laden().then(einladungPruefen);
 

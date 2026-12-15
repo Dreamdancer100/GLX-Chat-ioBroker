@@ -64,7 +64,10 @@
             "zh-cn": "例如 https://cloud.my-domain.com"
           },
           "xs": 12,
-          "md": 8
+          "sm": 12,
+          "md": 8,
+          "lg": 8,
+          "xl": 8
         },
         "_hBot": {
           "type": "header",
@@ -87,7 +90,6 @@
         "_kontoInfo": {
           "type": "staticText",
           "newLine": true,
-          "xs": 12,
           "text": {
             "en": "Sign in with your GLX Chat account and confirm in the browser. Choose a bot or create a new one. Click “Use bot”, then Save. The key is filled in automatically.",
             "de": "Mit deinem GLX-Chat-Konto anmelden und im Browser bestätigen. Bot wählen oder neuen anlegen. „Bot übernehmen“ klicken, dann Speichern. Der Schlüssel wird automatisch eingetragen.",
@@ -100,14 +102,17 @@
             "pl": "Zaloguj się kontem GLX Chat i potwierdź w przeglądarce. Wybierz bota lub utwórz nowego. Kliknij „Użyj bota”, potem Zapisz. Klucz zostanie wpisany automatycznie.",
             "uk": "Увійдіть з обліковим записом GLX Chat і підтвердьте в браузері. Виберіть бота або створіть нового. Натисніть «Використати бота», потім «Зберегти». Ключ підставиться автоматично.",
             "zh-cn": "使用 GLX Chat 账户登录并在浏览器中确认。 选择一个机器人或新建一个。 点击“使用机器人”，然后保存。密钥会自动填入。"
-          }
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "_kontoAnmelden": {
           "type": "sendTo",
           "command": "kontoAnmelden",
           "newLine": true,
-          "xs": 12,
-          "md": 4,
           "openUrl": true,
           "useNative": true,
           "showProcess": true,
@@ -125,7 +130,12 @@
             "uk": "Увійти через GLX Chat",
             "zh-cn": "使用 GLX Chat 登录"
           },
-          "jsonData": "{\"url\":\"${data.url}\"}"
+          "jsonData": "{\"url\":\"${data.url}\"}",
+          "xs": 12,
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "botWahl": {
           "type": "selectSendTo",
@@ -133,8 +143,6 @@
           "alsoDependsOn": [
             "kontoStand"
           ],
-          "xs": 12,
-          "md": 4,
           "noTranslation": true,
           "label": {
             "en": "Choose bot",
@@ -148,14 +156,29 @@
             "pl": "Bot",
             "uk": "Бот",
             "zh-cn": "机器人"
-          }
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "botName": {
           "type": "text",
-          "xs": 12,
-          "md": 4,
           "hidden": "data.botWahl !== 'neu'",
-          "placeholder": "Aqua Bot",
+          "placeholder": {
+            "en": "Aqua Bot",
+            "de": "Aqua Bot",
+            "ru": "Aqua Bot",
+            "pt": "Aqua Bot",
+            "nl": "Aqua Bot",
+            "fr": "Aqua Bot",
+            "it": "Aqua Bot",
+            "es": "Aqua Bot",
+            "pl": "Aqua Bot",
+            "uk": "Aqua Bot",
+            "zh-cn": "Aqua Bot"
+          },
           "label": {
             "en": "Name of the new bot",
             "de": "Name des neuen Bots",
@@ -168,14 +191,17 @@
             "pl": "Nazwa nowego bota",
             "uk": "Ім’я нового бота",
             "zh-cn": "新机器人名称"
-          }
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "_kontoUebernehmen": {
           "type": "sendTo",
           "command": "kontoUebernehmen",
           "newLine": true,
-          "xs": 12,
-          "md": 4,
           "useNative": true,
           "showProcess": true,
           "hidden": "!data.botWahl",
@@ -192,13 +218,16 @@
             "uk": "Використати бота",
             "zh-cn": "使用机器人"
           },
-          "jsonData": "{\"wahl\":\"${data.botWahl}\",\"name\":\"${data.botName}\"}"
+          "jsonData": "{\"wahl\":\"${data.botWahl}\",\"name\":\"${data.botName}\"}",
+          "xs": 12,
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "botInfo": {
           "type": "text",
           "readOnly": true,
-          "xs": 12,
-          "md": 8,
           "hidden": "!data.botInfo",
           "label": {
             "en": "Connected bot",
@@ -212,7 +241,12 @@
             "pl": "Połączony bot",
             "uk": "Підключений бот",
             "zh-cn": "已连接的机器人"
-          }
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 8,
+          "xl": 8
         },
         "botKey": {
           "type": "password",
@@ -242,11 +276,14 @@
             "uk": "Заповнюється автоматично кнопкою «Використати бота». Можна вставити ключ вручну.",
             "zh-cn": "由“使用机器人”自动填入，也可以手动粘贴密钥。"
           },
-          "xs": 12,
-          "md": 8,
           "repeat": false,
           "newLine": true,
-          "visible": true
+          "visible": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 8,
+          "xl": 8
         },
         "_test": {
           "type": "sendTo",
@@ -268,7 +305,10 @@
           "useNative": false,
           "showProcess": true,
           "xs": 12,
-          "md": 4
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "pollTimeout": {
           "type": "number",
@@ -288,7 +328,10 @@
             "zh-cn": "长轮询超时（秒）"
           },
           "xs": 12,
-          "md": 4
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "language": {
           "type": "select",
@@ -324,51 +367,186 @@
             },
             {
               "value": "de",
-              "label": "Deutsch"
+              "label": {
+                "en": "Deutsch",
+                "de": "Deutsch",
+                "ru": "Deutsch",
+                "pt": "Deutsch",
+                "nl": "Deutsch",
+                "fr": "Deutsch",
+                "it": "Deutsch",
+                "es": "Deutsch",
+                "pl": "Deutsch",
+                "uk": "Deutsch",
+                "zh-cn": "Deutsch"
+              }
             },
             {
               "value": "en",
-              "label": "English"
+              "label": {
+                "en": "English",
+                "de": "English",
+                "ru": "English",
+                "pt": "English",
+                "nl": "English",
+                "fr": "English",
+                "it": "English",
+                "es": "English",
+                "pl": "English",
+                "uk": "English",
+                "zh-cn": "English"
+              }
             },
             {
               "value": "ru",
-              "label": "Русский"
+              "label": {
+                "en": "Русский",
+                "de": "Русский",
+                "ru": "Русский",
+                "pt": "Русский",
+                "nl": "Русский",
+                "fr": "Русский",
+                "it": "Русский",
+                "es": "Русский",
+                "pl": "Русский",
+                "uk": "Русский",
+                "zh-cn": "Русский"
+              }
             },
             {
               "value": "pt",
-              "label": "Português"
+              "label": {
+                "en": "Português",
+                "de": "Português",
+                "ru": "Português",
+                "pt": "Português",
+                "nl": "Português",
+                "fr": "Português",
+                "it": "Português",
+                "es": "Português",
+                "pl": "Português",
+                "uk": "Português",
+                "zh-cn": "Português"
+              }
             },
             {
               "value": "nl",
-              "label": "Nederlands"
+              "label": {
+                "en": "Nederlands",
+                "de": "Nederlands",
+                "ru": "Nederlands",
+                "pt": "Nederlands",
+                "nl": "Nederlands",
+                "fr": "Nederlands",
+                "it": "Nederlands",
+                "es": "Nederlands",
+                "pl": "Nederlands",
+                "uk": "Nederlands",
+                "zh-cn": "Nederlands"
+              }
             },
             {
               "value": "fr",
-              "label": "Français"
+              "label": {
+                "en": "Français",
+                "de": "Français",
+                "ru": "Français",
+                "pt": "Français",
+                "nl": "Français",
+                "fr": "Français",
+                "it": "Français",
+                "es": "Français",
+                "pl": "Français",
+                "uk": "Français",
+                "zh-cn": "Français"
+              }
             },
             {
               "value": "it",
-              "label": "Italiano"
+              "label": {
+                "en": "Italiano",
+                "de": "Italiano",
+                "ru": "Italiano",
+                "pt": "Italiano",
+                "nl": "Italiano",
+                "fr": "Italiano",
+                "it": "Italiano",
+                "es": "Italiano",
+                "pl": "Italiano",
+                "uk": "Italiano",
+                "zh-cn": "Italiano"
+              }
             },
             {
               "value": "es",
-              "label": "Español"
+              "label": {
+                "en": "Español",
+                "de": "Español",
+                "ru": "Español",
+                "pt": "Español",
+                "nl": "Español",
+                "fr": "Español",
+                "it": "Español",
+                "es": "Español",
+                "pl": "Español",
+                "uk": "Español",
+                "zh-cn": "Español"
+              }
             },
             {
               "value": "pl",
-              "label": "Polski"
+              "label": {
+                "en": "Polski",
+                "de": "Polski",
+                "ru": "Polski",
+                "pt": "Polski",
+                "nl": "Polski",
+                "fr": "Polski",
+                "it": "Polski",
+                "es": "Polski",
+                "pl": "Polski",
+                "uk": "Polski",
+                "zh-cn": "Polski"
+              }
             },
             {
               "value": "uk",
-              "label": "Українська"
+              "label": {
+                "en": "Українська",
+                "de": "Українська",
+                "ru": "Українська",
+                "pt": "Українська",
+                "nl": "Українська",
+                "fr": "Українська",
+                "it": "Українська",
+                "es": "Українська",
+                "pl": "Українська",
+                "uk": "Українська",
+                "zh-cn": "Українська"
+              }
             },
             {
               "value": "zh-cn",
-              "label": "简体中文"
+              "label": {
+                "en": "简体中文",
+                "de": "简体中文",
+                "ru": "简体中文",
+                "pt": "简体中文",
+                "nl": "简体中文",
+                "fr": "简体中文",
+                "it": "简体中文",
+                "es": "简体中文",
+                "pl": "简体中文",
+                "uk": "简体中文",
+                "zh-cn": "简体中文"
+              }
             }
           ],
           "xs": 12,
-          "md": 4
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         }
       }
     },
@@ -376,14 +554,32 @@
       "type": "panel",
       "label": {
         "en": "Chat server",
-        "de": "Chat-Server"
+        "de": "Chat-Server",
+        "ru": "Чат-сервер",
+        "pt": "Servidor de chat",
+        "nl": "Chatserver",
+        "fr": "Serveur de chat",
+        "it": "Server di chat",
+        "es": "Servidor de chat",
+        "pl": "Serwer czatu",
+        "uk": "Чат-сервер",
+        "zh-cn": "聊天服务器"
       },
       "items": {
         "_h": {
           "type": "header",
           "text": {
             "en": "Own chat server (without GLX Cloud)",
-            "de": "Eigener Chat-Server (ohne GLX Cloud)"
+            "de": "Eigener Chat-Server (ohne GLX Cloud)",
+            "ru": "Собственный чат-сервер (без GLX Cloud)",
+            "pt": "Servidor de chat próprio (sem GLX Cloud)",
+            "nl": "Eigen chatserver (zonder GLX Cloud)",
+            "fr": "Serveur de chat intégré (sans GLX Cloud)",
+            "it": "Server di chat proprio (senza GLX Cloud)",
+            "es": "Servidor de chat propio (sin GLX Cloud)",
+            "pl": "Własny serwer czatu (bez GLX Cloud)",
+            "uk": "Власний чат-сервер (без GLX Cloud)",
+            "zh-cn": "自带聊天服务器（无需 GLX Cloud）"
           },
           "size": 3
         },
@@ -391,26 +587,60 @@
           "type": "staticText",
           "text": {
             "en": "ioBroker becomes the chat server itself. Phone, iPhone and GLX Chat Windows connect directly to ioBroker. On first opening you create your account in the browser; the bot for ioBroker then sets itself up.",
-            "de": "ioBroker wird selbst zum Chat-Server. Handy, iPhone und GLX Chat Windows verbinden sich direkt mit ioBroker. Beim ersten Öffnen legst du im Browser dein Konto an, danach richtet sich der Bot für ioBroker von selbst ein."
+            "de": "ioBroker wird selbst zum Chat-Server. Handy, iPhone und GLX Chat Windows verbinden sich direkt mit ioBroker. Beim ersten Öffnen legst du im Browser dein Konto an, danach richtet sich der Bot für ioBroker von selbst ein.",
+            "ru": "ioBroker сам становится чат-сервером. Телефон, iPhone и GLX Chat Windows подключаются напрямую к ioBroker. При первом открытии вы создаёте учётную запись в браузере, после чего бот для ioBroker настраивается сам.",
+            "pt": "O ioBroker torna-se o próprio servidor de chat. Telemóvel, iPhone e GLX Chat Windows ligam-se diretamente ao ioBroker. Na primeira abertura cria a sua conta no navegador; depois o bot para o ioBroker configura-se sozinho.",
+            "nl": "ioBroker wordt zelf de chatserver. Telefoon, iPhone en GLX Chat Windows verbinden rechtstreeks met ioBroker. Bij de eerste keer openen maak je je account aan in de browser; daarna stelt de bot voor ioBroker zichzelf in.",
+            "fr": "ioBroker devient lui-même le serveur de chat. Téléphone, iPhone et GLX Chat Windows se connectent directement à ioBroker. À la première ouverture, vous créez votre compte dans le navigateur ; le bot pour ioBroker se configure ensuite tout seul.",
+            "it": "ioBroker diventa esso stesso il server di chat. Telefono, iPhone e GLX Chat Windows si collegano direttamente a ioBroker. Alla prima apertura crei il tuo account nel browser; poi il bot per ioBroker si configura da solo.",
+            "es": "ioBroker se convierte en el propio servidor de chat. El móvil, el iPhone y GLX Chat Windows se conectan directamente a ioBroker. Al abrirlo por primera vez creas tu cuenta en el navegador; después el bot para ioBroker se configura solo.",
+            "pl": "ioBroker sam staje się serwerem czatu. Telefon, iPhone i GLX Chat Windows łączą się bezpośrednio z ioBroker. Przy pierwszym otwarciu zakładasz konto w przeglądarce, a bot dla ioBroker konfiguruje się sam.",
+            "uk": "ioBroker сам стає чат-сервером. Телефон, iPhone і GLX Chat Windows підключаються безпосередньо до ioBroker. Під час першого відкриття ви створюєте обліковий запис у браузері, після чого бот для ioBroker налаштовується сам.",
+            "zh-cn": "ioBroker 本身成为聊天服务器。手机、iPhone 和 GLX Chat Windows 直接连接到 ioBroker。首次打开时在浏览器中创建账户，之后 ioBroker 的机器人会自动设置。"
           },
           "newLine": true,
-          "xs": 12
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "serverAktiv": {
           "type": "checkbox",
           "label": {
             "en": "Switch on own chat server",
-            "de": "Eigenen Chat-Server einschalten"
+            "de": "Eigenen Chat-Server einschalten",
+            "ru": "Включить собственный чат-сервер",
+            "pt": "Ligar o servidor de chat próprio",
+            "nl": "Eigen chatserver inschakelen",
+            "fr": "Activer le serveur de chat intégré",
+            "it": "Attiva il server di chat proprio",
+            "es": "Activar el servidor de chat propio",
+            "pl": "Włącz własny serwer czatu",
+            "uk": "Увімкнути власний чат-сервер",
+            "zh-cn": "启用自带聊天服务器"
           },
           "newLine": true,
           "xs": 12,
-          "md": 6
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
         },
         "serverPort": {
           "type": "port",
           "label": {
             "en": "Port of the chat server",
-            "de": "Port des Chat-Servers"
+            "de": "Port des Chat-Servers",
+            "ru": "Порт чат-сервера",
+            "pt": "Porta do servidor de chat",
+            "nl": "Poort van de chatserver",
+            "fr": "Port du serveur de chat",
+            "it": "Porta del server di chat",
+            "es": "Puerto del servidor de chat",
+            "pl": "Port serwera czatu",
+            "uk": "Порт чат-сервера",
+            "zh-cn": "聊天服务器端口"
           },
           "min": 1,
           "max": 65535,
@@ -418,22 +648,44 @@
           "newLine": true,
           "xs": 12,
           "sm": 6,
-          "md": 3
+          "md": 3,
+          "lg": 3,
+          "xl": 3
         },
         "externeAdresse": {
           "type": "text",
           "label": {
             "en": "External address (e.g. https://chat.mydomain.com)",
-            "de": "Adresse von außen (z. B. https://chat.meinedomain.de)"
+            "de": "Adresse von außen (z. B. https://chat.meinedomain.de)",
+            "ru": "Внешний адрес (напр. https://chat.mydomain.com)",
+            "pt": "Endereço externo (p. ex. https://chat.mydomain.com)",
+            "nl": "Extern adres (bijv. https://chat.mydomain.com)",
+            "fr": "Adresse externe (p. ex. https://chat.mydomain.com)",
+            "it": "Indirizzo esterno (es. https://chat.mydomain.com)",
+            "es": "Dirección externa (p. ej. https://chat.mydomain.com)",
+            "pl": "Adres zewnętrzny (np. https://chat.mydomain.com)",
+            "uk": "Зовнішня адреса (напр. https://chat.mydomain.com)",
+            "zh-cn": "外部地址（例如 https://chat.mydomain.com）"
           },
           "help": {
             "en": "So the chat also works on the go. Empty = home network only. Guide below.",
-            "de": "Damit der Chat auch unterwegs geht. Leer = nur im Heimnetz. Anleitung unten."
+            "de": "Damit der Chat auch unterwegs geht. Leer = nur im Heimnetz. Anleitung unten.",
+            "ru": "Чтобы чат работал и вне дома. Пусто = только домашняя сеть. Инструкция ниже.",
+            "pt": "Para o chat funcionar também fora de casa. Vazio = só rede doméstica. Guia abaixo.",
+            "nl": "Zodat de chat ook onderweg werkt. Leeg = alleen thuisnetwerk. Handleiding hieronder.",
+            "fr": "Pour que le chat fonctionne aussi en déplacement. Vide = réseau domestique uniquement. Guide ci-dessous.",
+            "it": "Così la chat funziona anche fuori casa. Vuoto = solo rete domestica. Guida qui sotto.",
+            "es": "Para que el chat funcione también fuera de casa. Vacío = solo red doméstica. Guía abajo.",
+            "pl": "Aby czat działał także poza domem. Puste = tylko sieć domowa. Poradnik poniżej.",
+            "uk": "Щоб чат працював і поза домом. Порожньо = лише домашня мережа. Інструкція нижче.",
+            "zh-cn": "让聊天在外出时也能使用。留空 = 仅限家庭网络。指南见下方。"
           },
           "hidden": "!data.serverAktiv",
           "xs": 12,
           "sm": 12,
-          "md": 6
+          "md": 6,
+          "lg": 6,
+          "xl": 6
         },
         "_pruefen": {
           "type": "sendTo",
@@ -441,7 +693,16 @@
           "jsonData": "{\"adresse\":\"${data.externeAdresse}\"}",
           "label": {
             "en": "Reachable from outside?",
-            "de": "Von außen erreichbar?"
+            "de": "Von außen erreichbar?",
+            "ru": "Доступен извне?",
+            "pt": "Acessível do exterior?",
+            "nl": "Van buitenaf bereikbaar?",
+            "fr": "Accessible de l'extérieur ?",
+            "it": "Raggiungibile dall'esterno?",
+            "es": "¿Accesible desde fuera?",
+            "pl": "Dostępny z zewnątrz?",
+            "uk": "Доступний ззовні?",
+            "zh-cn": "可从外部访问？"
           },
           "showProcess": true,
           "variant": "outlined",
@@ -450,23 +711,46 @@
           "xs": 12,
           "sm": 6,
           "md": 4,
-          "lg": 3
+          "lg": 3,
+          "xl": 3
         },
         "_pruefHinweis": {
           "type": "staticText",
           "text": {
             "en": "Save first, then check. It checks whether exactly this ioBroker answers at the address.",
-            "de": "Erst speichern, dann prüfen. Geprüft wird, ob genau dieser ioBroker unter der Adresse antwortet."
+            "de": "Erst speichern, dann prüfen. Geprüft wird, ob genau dieser ioBroker unter der Adresse antwortet.",
+            "ru": "Сначала сохраните, затем проверьте. Проверяется, отвечает ли по этому адресу именно этот ioBroker.",
+            "pt": "Primeiro guarde, depois verifique. Verifica-se se é exatamente este ioBroker que responde no endereço.",
+            "nl": "Eerst opslaan, dan controleren. Er wordt gecontroleerd of precies deze ioBroker op het adres antwoordt.",
+            "fr": "Enregistrez d'abord, puis vérifiez. On vérifie que c'est bien cet ioBroker qui répond à l'adresse.",
+            "it": "Prima salva, poi verifica. Si controlla che sia proprio questo ioBroker a rispondere all'indirizzo.",
+            "es": "Primero guarda, luego comprueba. Se comprueba si es exactamente este ioBroker el que responde en la dirección.",
+            "pl": "Najpierw zapisz, potem sprawdź. Sprawdzane jest, czy pod adresem odpowiada dokładnie ten ioBroker.",
+            "uk": "Спочатку збережіть, потім перевірте. Перевіряється, чи відповідає за цією адресою саме цей ioBroker.",
+            "zh-cn": "先保存，再检查。检查该地址是否正是由此 ioBroker 响应。"
           },
           "newLine": true,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
-          "hidden": "!data.serverAktiv"
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "_hA": {
           "type": "header",
           "text": {
             "en": "Make it reachable on the go",
-            "de": "Von unterwegs erreichbar machen"
+            "de": "Von unterwegs erreichbar machen",
+            "ru": "Доступ из любого места",
+            "pt": "Tornar acessível fora de casa",
+            "nl": "Onderweg bereikbaar maken",
+            "fr": "Rendre accessible en déplacement",
+            "it": "Renderlo raggiungibile fuori casa",
+            "es": "Hacerlo accesible desde fuera",
+            "pl": "Dostęp w drodze",
+            "uk": "Доступ у дорозі",
+            "zh-cn": "使其在外出时可访问"
           },
           "size": 4,
           "hidden": "!data.serverAktiv",
@@ -476,127 +760,226 @@
           "type": "staticText",
           "text": {
             "en": "Way 1, without own domain (DynDNS): 1. Get a free address, e.g. MyFRITZ! in the FRITZ!Box or DuckDNS. 2. Create a port forwarding for the port above to the IP of ioBroker. 3. Enter the address above, e.g. http://myname.duckdns.org:8096, save, check.",
-            "de": "Weg 1, ohne eigene Domain (DynDNS): 1. Kostenlose Adresse holen, z. B. MyFRITZ! in der FritzBox oder DuckDNS. 2. In der FritzBox eine Portfreigabe für den Port oben auf die IP von ioBroker anlegen. 3. Die Adresse oben eintragen, z. B. http://meinname.duckdns.org:8096, speichern, prüfen."
+            "de": "Weg 1, ohne eigene Domain (DynDNS): 1. Kostenlose Adresse holen, z. B. MyFRITZ! in der FritzBox oder DuckDNS. 2. In der FritzBox eine Portfreigabe für den Port oben auf die IP von ioBroker anlegen. 3. Die Adresse oben eintragen, z. B. http://meinname.duckdns.org:8096, speichern, prüfen.",
+            "ru": "Способ 1, без своего домена (DynDNS): 1. Получите бесплатный адрес, напр. MyFRITZ! в FRITZ!Box или DuckDNS. 2. Создайте переадресацию порта (указан выше) на IP ioBroker. 3. Введите адрес выше, напр. http://myname.duckdns.org:8096, сохраните, проверьте.",
+            "pt": "Forma 1, sem domínio próprio (DynDNS): 1. Obtenha um endereço gratuito, p. ex. MyFRITZ! na FRITZ!Box ou DuckDNS. 2. Crie um reencaminhamento da porta acima para o IP do ioBroker. 3. Introduza o endereço acima, p. ex. http://myname.duckdns.org:8096, guarde, verifique.",
+            "nl": "Manier 1, zonder eigen domein (DynDNS): 1. Haal een gratis adres, bijv. MyFRITZ! in de FRITZ!Box of DuckDNS. 2. Maak een port forwarding voor de poort hierboven naar het IP van ioBroker. 3. Vul het adres hierboven in, bijv. http://myname.duckdns.org:8096, opslaan, controleren.",
+            "fr": "Méthode 1, sans domaine propre (DynDNS) : 1. Obtenez une adresse gratuite, p. ex. MyFRITZ! dans la FRITZ!Box ou DuckDNS. 2. Créez une redirection du port ci-dessus vers l'IP d'ioBroker. 3. Saisissez l'adresse ci-dessus, p. ex. http://myname.duckdns.org:8096, enregistrez, vérifiez.",
+            "it": "Metodo 1, senza dominio proprio (DynDNS): 1. Ottieni un indirizzo gratuito, es. MyFRITZ! nella FRITZ!Box o DuckDNS. 2. Crea un port forwarding della porta sopra verso l'IP di ioBroker. 3. Inserisci l'indirizzo sopra, es. http://myname.duckdns.org:8096, salva, verifica.",
+            "es": "Opción 1, sin dominio propio (DynDNS): 1. Consigue una dirección gratuita, p. ej. MyFRITZ! en la FRITZ!Box o DuckDNS. 2. Crea una redirección del puerto de arriba a la IP de ioBroker. 3. Introduce la dirección arriba, p. ej. http://myname.duckdns.org:8096, guarda, comprueba.",
+            "pl": "Sposób 1, bez własnej domeny (DynDNS): 1. Zdobądź darmowy adres, np. MyFRITZ! w FRITZ!Box lub DuckDNS. 2. Utwórz przekierowanie portu (powyżej) na IP ioBroker. 3. Wpisz adres powyżej, np. http://myname.duckdns.org:8096, zapisz, sprawdź.",
+            "uk": "Спосіб 1, без власного домену (DynDNS): 1. Отримайте безкоштовну адресу, напр. MyFRITZ! у FRITZ!Box або DuckDNS. 2. Створіть переадресацію порту (вказаний вище) на IP ioBroker. 3. Введіть адресу вище, напр. http://myname.duckdns.org:8096, збережіть, перевірте.",
+            "zh-cn": "方法 1，无自有域名（DynDNS）：1. 获取免费地址，例如 FRITZ!Box 中的 MyFRITZ! 或 DuckDNS。2. 为上方端口创建端口转发到 ioBroker 的 IP。3. 在上方输入地址，例如 http://myname.duckdns.org:8096，保存并检查。"
           },
           "newLine": true,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
-          "hidden": "!data.serverAktiv"
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "_lA1": {
           "type": "staticLink",
           "label": {
             "en": "DynDNS in the FRITZ!Box",
-            "de": "DynDNS in der FritzBox"
+            "de": "DynDNS in der FritzBox",
+            "ru": "DynDNS в FRITZ!Box",
+            "pt": "DynDNS na FRITZ!Box",
+            "nl": "DynDNS in de FRITZ!Box",
+            "fr": "DynDNS dans la FRITZ!Box",
+            "it": "DynDNS nella FRITZ!Box",
+            "es": "DynDNS en la FRITZ!Box",
+            "pl": "DynDNS w FRITZ!Box",
+            "uk": "DynDNS у FRITZ!Box",
+            "zh-cn": "FRITZ!Box 中的 DynDNS"
           },
           "href": "https://fritz.com/apps/knowledge-base/FRITZ-Box-7590/30_Dynamic-DNS-in-FRITZ-Box-einrichten?market=de-de",
           "button": true,
           "variant": "outlined",
           "newLine": true,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
           "sm": 6,
           "md": 4,
           "lg": 3,
-          "hidden": "!data.serverAktiv"
+          "xl": 3
         },
         "_lA2": {
           "type": "staticLink",
           "label": {
             "en": "DuckDNS (free)",
-            "de": "DuckDNS (kostenlos)"
+            "de": "DuckDNS (kostenlos)",
+            "ru": "DuckDNS (бесплатно)",
+            "pt": "DuckDNS (gratuito)",
+            "nl": "DuckDNS (gratis)",
+            "fr": "DuckDNS (gratuit)",
+            "it": "DuckDNS (gratuito)",
+            "es": "DuckDNS (gratis)",
+            "pl": "DuckDNS (bezpłatnie)",
+            "uk": "DuckDNS (безкоштовно)",
+            "zh-cn": "DuckDNS（免费）"
           },
           "href": "https://www.duckdns.org/",
           "button": true,
           "variant": "outlined",
           "newLine": false,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
           "sm": 6,
           "md": 4,
           "lg": 3,
-          "hidden": "!data.serverAktiv"
+          "xl": 3
         },
         "_lA3": {
           "type": "staticLink",
           "label": {
             "en": "Port forwarding in the FRITZ!Box",
-            "de": "Portfreigabe in der FritzBox"
+            "de": "Portfreigabe in der FritzBox",
+            "ru": "Переадресация портов в FRITZ!Box",
+            "pt": "Reencaminhamento de portas na FRITZ!Box",
+            "nl": "Port forwarding in de FRITZ!Box",
+            "fr": "Redirection de port dans la FRITZ!Box",
+            "it": "Port forwarding nella FRITZ!Box",
+            "es": "Redirección de puertos en la FRITZ!Box",
+            "pl": "Przekierowanie portów w FRITZ!Box",
+            "uk": "Переадресація портів у FRITZ!Box",
+            "zh-cn": "FRITZ!Box 中的端口转发"
           },
           "href": "https://www.heise.de/tipps-tricks/Portfreigabe-in-der-FritzBox-so-geht-s-4627499.html",
           "button": true,
           "variant": "outlined",
           "newLine": false,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
           "sm": 6,
           "md": 4,
           "lg": 3,
-          "hidden": "!data.serverAktiv"
+          "xl": 3
         },
         "_wegB": {
           "type": "staticText",
           "text": {
             "en": "Way 2, with own domain (recommended, with https): 1. At your domain provider (e.g. Strato, IONOS) create a subdomain, e.g. chat.mydomain.com. 2. Point it as CNAME to your DynDNS address (or A record to your public IP). 3. In the reverse proxy (e.g. Nginx Proxy Manager) add a proxy host for the subdomain: target http://<ioBroker IP>:<port above>, websockets on, request an SSL certificate. 4. Enter https://chat.mydomain.com above, save, check.",
-            "de": "Weg 2, mit eigener Domain (empfohlen, mit https): 1. Beim Domain-Anbieter (z. B. Strato, IONOS) eine Subdomain anlegen, z. B. chat.meinedomain.de. 2. Als CNAME auf deine DynDNS-Adresse zeigen lassen (oder A-Eintrag auf deine öffentliche IP). 3. Im Reverse-Proxy (z. B. Nginx Proxy Manager) einen Proxy-Host für die Subdomain anlegen: Ziel http://<IP von ioBroker>:<Port oben>, Websockets an, SSL-Zertifikat anfordern. Ohne Proxy: Portfreigabe 443 auf den Proxy. 4. https://chat.meinedomain.de oben eintragen, speichern, prüfen."
+            "de": "Weg 2, mit eigener Domain (empfohlen, mit https): 1. Beim Domain-Anbieter (z. B. Strato, IONOS) eine Subdomain anlegen, z. B. chat.meinedomain.de. 2. Als CNAME auf deine DynDNS-Adresse zeigen lassen (oder A-Eintrag auf deine öffentliche IP). 3. Im Reverse-Proxy (z. B. Nginx Proxy Manager) einen Proxy-Host für die Subdomain anlegen: Ziel http://<IP von ioBroker>:<Port oben>, Websockets an, SSL-Zertifikat anfordern. Ohne Proxy: Portfreigabe 443 auf den Proxy. 4. https://chat.meinedomain.de oben eintragen, speichern, prüfen.",
+            "ru": "Способ 2, со своим доменом (рекомендуется, с https): 1. У регистратора домена (напр. Strato, IONOS) создайте поддомен, напр. chat.mydomain.com. 2. Направьте его записью CNAME на ваш адрес DynDNS (или записью A на ваш внешний IP). 3. В обратном прокси (напр. Nginx Proxy Manager) добавьте прокси-хост для поддомена: цель http://<IP ioBroker>:<порт выше>, websockets включены, запросите SSL-сертификат. 4. Введите https://chat.mydomain.com выше, сохраните, проверьте.",
+            "pt": "Forma 2, com domínio próprio (recomendado, com https): 1. No fornecedor do domínio (p. ex. Strato, IONOS) crie um subdomínio, p. ex. chat.mydomain.com. 2. Aponte-o como CNAME para o seu endereço DynDNS (ou registo A para o seu IP público). 3. No proxy reverso (p. ex. Nginx Proxy Manager) adicione um proxy host para o subdomínio: destino http://<IP do ioBroker>:<porta acima>, websockets ligados, peça um certificado SSL. 4. Introduza https://chat.mydomain.com acima, guarde, verifique.",
+            "nl": "Manier 2, met eigen domein (aanbevolen, met https): 1. Maak bij je domeinprovider (bijv. Strato, IONOS) een subdomein aan, bijv. chat.mydomain.com. 2. Laat het als CNAME naar je DynDNS-adres wijzen (of A-record naar je publieke IP). 3. Voeg in de reverse proxy (bijv. Nginx Proxy Manager) een proxy host voor het subdomein toe: doel http://<IP van ioBroker>:<poort hierboven>, websockets aan, SSL-certificaat aanvragen. 4. Vul https://chat.mydomain.com hierboven in, opslaan, controleren.",
+            "fr": "Méthode 2, avec domaine propre (recommandé, avec https) : 1. Chez votre fournisseur de domaine (p. ex. Strato, IONOS), créez un sous-domaine, p. ex. chat.mydomain.com. 2. Faites-le pointer en CNAME vers votre adresse DynDNS (ou enregistrement A vers votre IP publique). 3. Dans le proxy inverse (p. ex. Nginx Proxy Manager), ajoutez un proxy host pour le sous-domaine : cible http://<IP d'ioBroker>:<port ci-dessus>, websockets activés, demandez un certificat SSL. 4. Saisissez https://chat.mydomain.com ci-dessus, enregistrez, vérifiez.",
+            "it": "Metodo 2, con dominio proprio (consigliato, con https): 1. Presso il provider del dominio (es. Strato, IONOS) crea un sottodominio, es. chat.mydomain.com. 2. Puntalo come CNAME al tuo indirizzo DynDNS (o record A al tuo IP pubblico). 3. Nel reverse proxy (es. Nginx Proxy Manager) aggiungi un proxy host per il sottodominio: destinazione http://<IP di ioBroker>:<porta sopra>, websockets attivi, richiedi un certificato SSL. 4. Inserisci https://chat.mydomain.com sopra, salva, verifica.",
+            "es": "Opción 2, con dominio propio (recomendado, con https): 1. En tu proveedor de dominio (p. ej. Strato, IONOS) crea un subdominio, p. ej. chat.mydomain.com. 2. Apúntalo como CNAME a tu dirección DynDNS (o registro A a tu IP pública). 3. En el proxy inverso (p. ej. Nginx Proxy Manager) añade un proxy host para el subdominio: destino http://<IP de ioBroker>:<puerto de arriba>, websockets activados, solicita un certificado SSL. 4. Introduce https://chat.mydomain.com arriba, guarda, comprueba.",
+            "pl": "Sposób 2, z własną domeną (zalecany, z https): 1. U dostawcy domeny (np. Strato, IONOS) utwórz subdomenę, np. chat.mydomain.com. 2. Skieruj ją rekordem CNAME na swój adres DynDNS (lub rekordem A na publiczny IP). 3. W reverse proxy (np. Nginx Proxy Manager) dodaj proxy host dla subdomeny: cel http://<IP ioBroker>:<port powyżej>, websockets włączone, zamów certyfikat SSL. 4. Wpisz https://chat.mydomain.com powyżej, zapisz, sprawdź.",
+            "uk": "Спосіб 2, з власним доменом (рекомендовано, з https): 1. У реєстратора домену (напр. Strato, IONOS) створіть піддомен, напр. chat.mydomain.com. 2. Спрямуйте його записом CNAME на вашу адресу DynDNS (або записом A на ваш зовнішній IP). 3. У зворотному проксі (напр. Nginx Proxy Manager) додайте проксі-хост для піддомену: ціль http://<IP ioBroker>:<порт вище>, websockets увімкнено, запросіть SSL-сертифікат. 4. Введіть https://chat.mydomain.com вище, збережіть, перевірте.",
+            "zh-cn": "方法 2，使用自有域名（推荐，支持 https）：1. 在域名服务商（例如 Strato、IONOS）创建子域名，例如 chat.mydomain.com。2. 将其作为 CNAME 指向你的 DynDNS 地址（或用 A 记录指向公网 IP）。3. 在反向代理（例如 Nginx Proxy Manager）中为该子域名添加代理主机：目标 http://<ioBroker IP>:<上方端口>，开启 websockets，申请 SSL 证书。4. 在上方输入 https://chat.mydomain.com，保存并检查。"
           },
           "newLine": true,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
-          "hidden": "!data.serverAktiv"
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "_lB1": {
           "type": "staticLink",
           "label": {
             "en": "CNAME at Strato",
-            "de": "CNAME bei Strato"
+            "de": "CNAME bei Strato",
+            "ru": "CNAME у Strato",
+            "pt": "CNAME na Strato",
+            "nl": "CNAME bij Strato",
+            "fr": "CNAME chez Strato",
+            "it": "CNAME su Strato",
+            "es": "CNAME en Strato",
+            "pl": "CNAME w Strato",
+            "uk": "CNAME у Strato",
+            "zh-cn": "Strato 的 CNAME"
           },
           "href": "https://www.strato.de/faq/domains/so-aendern-sie-den-cname-eintrag-fuer-ihre-subdomain/",
           "button": true,
           "variant": "outlined",
           "newLine": true,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
           "sm": 6,
           "md": 4,
           "lg": 3,
-          "hidden": "!data.serverAktiv"
+          "xl": 3
         },
         "_lB2": {
           "type": "staticLink",
           "label": {
             "en": "CNAME at IONOS",
-            "de": "CNAME bei IONOS"
+            "de": "CNAME bei IONOS",
+            "ru": "CNAME у IONOS",
+            "pt": "CNAME na IONOS",
+            "nl": "CNAME bij IONOS",
+            "fr": "CNAME chez IONOS",
+            "it": "CNAME su IONOS",
+            "es": "CNAME en IONOS",
+            "pl": "CNAME w IONOS",
+            "uk": "CNAME у IONOS",
+            "zh-cn": "IONOS 的 CNAME"
           },
           "href": "https://www.ionos.de/hilfe/domains/cname-records-fuer-subdomains-konfigurieren/cname-record-fuer-eine-bestehende-subdomain-konfigurieren/",
           "button": true,
           "variant": "outlined",
           "newLine": false,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
           "sm": 6,
           "md": 4,
           "lg": 3,
-          "hidden": "!data.serverAktiv"
+          "xl": 3
         },
         "_lB3": {
           "type": "staticLink",
           "label": {
             "en": "Nginx Proxy Manager",
-            "de": "Nginx Proxy Manager"
+            "de": "Nginx Proxy Manager",
+            "ru": "Nginx Proxy Manager",
+            "pt": "Nginx Proxy Manager",
+            "nl": "Nginx Proxy Manager",
+            "fr": "Nginx Proxy Manager",
+            "it": "Nginx Proxy Manager",
+            "es": "Nginx Proxy Manager",
+            "pl": "Nginx Proxy Manager",
+            "uk": "Nginx Proxy Manager",
+            "zh-cn": "Nginx Proxy Manager"
           },
           "href": "https://nginxproxymanager.com/setup",
           "button": true,
           "variant": "outlined",
           "newLine": false,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
           "sm": 6,
           "md": 4,
           "lg": 3,
-          "hidden": "!data.serverAktiv"
+          "xl": 3
         },
         "_hinweisHttps": {
           "type": "staticText",
           "text": {
             "en": "Important: Port forwarding without a proxy sends everything unencrypted (http). On the go better use way 2 with https. At home the chat always works via the address in \"Instances › link\".",
-            "de": "Wichtig: Eine Portfreigabe ohne Proxy überträgt alles unverschlüsselt (http). Für unterwegs besser Weg 2 mit https. Im Heimnetz geht der Chat immer über die Adresse in „Instanzen › Link“."
+            "de": "Wichtig: Eine Portfreigabe ohne Proxy überträgt alles unverschlüsselt (http). Für unterwegs besser Weg 2 mit https. Im Heimnetz geht der Chat immer über die Adresse in „Instanzen › Link“.",
+            "ru": "Важно: переадресация порта без прокси передаёт всё в незашифрованном виде (http). Вне дома лучше используйте способ 2 с https. Дома чат всегда работает по адресу из «Экземпляры › ссылка».",
+            "pt": "Importante: o reencaminhamento de portas sem proxy envia tudo sem encriptação (http). Fora de casa use de preferência a forma 2 com https. Em casa o chat funciona sempre através do endereço em \"Instâncias › link\".",
+            "nl": "Belangrijk: port forwarding zonder proxy verstuurt alles onversleuteld (http). Onderweg beter manier 2 met https gebruiken. Thuis werkt de chat altijd via het adres bij \"Instanties › link\".",
+            "fr": "Important : une redirection de port sans proxy transmet tout en clair (http). En déplacement, préférez la méthode 2 avec https. À la maison, le chat fonctionne toujours via l'adresse dans « Instances › lien ».",
+            "it": "Importante: il port forwarding senza proxy invia tutto non cifrato (http). Fuori casa usa meglio il metodo 2 con https. In casa la chat funziona sempre tramite l'indirizzo in \"Istanze › link\".",
+            "es": "Importante: una redirección de puertos sin proxy envía todo sin cifrar (http). Fuera de casa mejor usa la opción 2 con https. En casa el chat funciona siempre con la dirección de \"Instancias › enlace\".",
+            "pl": "Ważne: przekierowanie portu bez proxy przesyła wszystko bez szyfrowania (http). W drodze lepiej użyj sposobu 2 z https. W domu czat zawsze działa pod adresem z „Instancje › link”.",
+            "uk": "Важливо: переадресація порту без проксі передає все без шифрування (http). Поза домом краще використовуйте спосіб 2 з https. Удома чат завжди працює за адресою з «Екземпляри › посилання».",
+            "zh-cn": "重要：不经代理的端口转发会以未加密方式（http）传输所有内容。外出时最好使用带 https 的方法 2。在家中，聊天始终可通过“实例 › 链接”中的地址使用。"
           },
           "newLine": true,
+          "hidden": "!data.serverAktiv",
           "xs": 12,
-          "hidden": "!data.serverAktiv"
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         }
       }
     },
@@ -644,9 +1027,12 @@
             "uk": "Порожньо = усі користувачі чату, доступні боту в хмарі. Інакше вхід через /password <пароль>",
             "zh-cn": "留空 = 机器人在云中可联系的所有聊天用户。否则用 /password <密码> 登录"
           },
+          "repeat": false,
           "xs": 12,
+          "sm": 12,
           "md": 6,
-          "repeat": false
+          "lg": 6,
+          "xl": 6
         },
         "useUsername": {
           "type": "checkbox",
@@ -663,7 +1049,11 @@
             "uk": "Використовувати ім’я користувача замість імені",
             "zh-cn": "使用用户名代替名字"
           },
-          "xs": 12
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "rememberUsers": {
           "type": "checkbox",
@@ -680,7 +1070,11 @@
             "uk": "Запам’ятовувати користувачів",
             "zh-cn": "记住用户"
           },
-          "xs": 12
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "sendToUsers": {
           "type": "select",
@@ -732,7 +1126,10 @@
             }
           ],
           "xs": 12,
-          "md": 6
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
         },
         "startMessage": {
           "type": "checkbox",
@@ -750,7 +1147,10 @@
             "zh-cn": "启动时发送消息"
           },
           "xs": 12,
-          "md": 4
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "startText": {
           "type": "text",
@@ -769,7 +1169,10 @@
           },
           "hidden": "!data.startMessage",
           "xs": 12,
-          "md": 8
+          "sm": 12,
+          "md": 8,
+          "lg": 8,
+          "xl": 8
         },
         "stopMessage": {
           "type": "checkbox",
@@ -787,7 +1190,10 @@
             "zh-cn": "停止时发送消息"
           },
           "xs": 12,
-          "md": 4
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "stopText": {
           "type": "text",
@@ -806,7 +1212,10 @@
           },
           "hidden": "!data.stopMessage",
           "xs": 12,
-          "md": 8
+          "sm": 12,
+          "md": 8,
+          "lg": 8,
+          "xl": 8
         }
       }
     },
@@ -841,7 +1250,11 @@
             "uk": "Зберігати отримані зображення, файли та голосові повідомлення",
             "zh-cn": "保存收到的图片、文件和语音消息"
           },
-          "xs": 12
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "saveFilesPath": {
           "type": "text",
@@ -860,7 +1273,10 @@
           },
           "hidden": "!data.saveFiles",
           "xs": 12,
-          "md": 8
+          "sm": 12,
+          "md": 8,
+          "lg": 8,
+          "xl": 8
         },
         "deleteFilesDays": {
           "type": "number",
@@ -880,7 +1296,10 @@
           },
           "hidden": "!data.saveFiles",
           "xs": 12,
-          "md": 4
+          "sm": 12,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
         },
         "storeRawRequest": {
           "type": "checkbox",
@@ -897,7 +1316,11 @@
             "uk": "Зберігати сирі дані (requestRaw, botSendRaw)",
             "zh-cn": "保存原始数据（requestRaw、botSendRaw）"
           },
-          "xs": 12
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "allowStates": {
           "type": "checkbox",
@@ -914,7 +1337,11 @@
             "uk": "Дозволити команду /state (читання та запис станів)",
             "zh-cn": "允许 /state 命令（读取和设置状态）"
           },
-          "xs": 12
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
         "text2command": {
           "type": "instance",
@@ -934,7 +1361,10 @@
             "zh-cn": "text2command 实例"
           },
           "xs": 12,
-          "md": 6
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
         },
         "answerTimeoutSec": {
           "type": "number",
@@ -953,7 +1383,10 @@
             "zh-cn": "提问超时（ask，秒）"
           },
           "xs": 12,
-          "md": 6
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
         }
       }
     },
@@ -1019,7 +1452,10 @@
             "zh-cn": "例如 /cmds。将在 GLX Chat 齿轮中启用的每个状态显示为按钮"
           },
           "xs": 12,
-          "md": 6
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
         },
         "easyButtons": {
           "type": "number",
@@ -1039,7 +1475,10 @@
             "zh-cn": "每行按钮数"
           },
           "xs": 12,
-          "md": 3
+          "sm": 12,
+          "md": 3,
+          "lg": 3,
+          "xl": 3
         }
       }
     }

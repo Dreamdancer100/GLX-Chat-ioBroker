@@ -1,4 +1,5 @@
 'use strict';
+const timer = require('./lib/timer');
 /*
  * ioBroker-Adapter GLX Chat
  * Verbindet ioBroker mit dem Chat der GLX Cloud (Bot-API). Funktionsumfang nach Vorbild des Telegram-Adapters.
@@ -15,12 +16,36 @@ const { HELP } = require('./lib/hilfe');
 let ChatServer = null; // wird nur geladen, wenn der eigene Chat-Server an ist
 
 const MEDIEN = ['photo', 'video', 'audio', 'voice', 'document', 'animation', 'sticker'];
-const METHODE = { photo: 'sendPhoto', video: 'sendVideo', audio: 'sendAudio', voice: 'sendVoice', document: 'sendDocument', animation: 'sendAnimation', sticker: 'sendSticker' };
-const DURCHREICHEN = ['parse_mode', 'disable_notification', 'reply_markup', 'reply_to_message_id', 'message_thread_id', 'disable_web_page_preview', 'caption', 'duration', 'performer', 'title', 'width', 'height', 'protect_content', 'live_period'];
+const METHODE = {
+    photo: 'sendPhoto',
+    video: 'sendVideo',
+    audio: 'sendAudio',
+    voice: 'sendVoice',
+    document: 'sendDocument',
+    animation: 'sendAnimation',
+    sticker: 'sendSticker',
+};
+const DURCHREICHEN = [
+    'parse_mode',
+    'disable_notification',
+    'reply_markup',
+    'reply_to_message_id',
+    'message_thread_id',
+    'disable_web_page_preview',
+    'caption',
+    'duration',
+    'performer',
+    'title',
+    'width',
+    'height',
+    'protect_content',
+    'live_period',
+];
 
 class GlxChat extends utils.Adapter {
     constructor(options = {}) {
         super({ ...options, name: 'glx-chat' });
+        timer.bind(this);
         this.client = null;
         this.users = {}; // id -> {id, userName, firstName, chatId, authenticated, sysMessages}
         this.chats = {}; // id -> {id, type, title}
@@ -74,19 +99,30 @@ class GlxChat extends utils.Adapter {
         this.subscribeStates('communicate.responseSilent');
         this.subscribeStates('communicate.responseJson');
 
-        this.client = new GlxBotClient({ url: this.config.url, key: this.config.botKey, programm: 'ioBroker', pollTimeout: Number(this.config.pollTimeout) || 50, log: this.log });
+        this.client = new GlxBotClient({
+            url: this.config.url,
+            key: this.config.botKey,
+            programm: 'ioBroker',
+            pollTimeout: Number(this.config.pollTimeout) || 50,
+            log: this.log,
+        });
         let ersteVerbindung = true;
         this.client.on('connected', async me => {
-            this.log.info(`${this.chatServer && /^https?:\/\/(127\.0\.0\.1|localhost)/i.test(this.config.url) ? t(this.lang, "verbundenServer") : t(this.lang, "verbundenCloud")} "${me.first_name}" (@${me.username})`);
+            this.log.info(
+                `${this.chatServer && /^https?:\/\/(127\.0\.0\.1|localhost)/i.test(this.config.url) ? t(this.lang, 'verbundenServer') : t(this.lang, 'verbundenCloud')} "${me.first_name}" (@${me.username})`,
+            );
             await this.setStateAsync('info.connection', true, true);
             await this.ladeChats();
             if (ersteVerbindung) {
                 ersteVerbindung = false;
-                if (this.config.startMessage) await this.sendeSystem(this.config.startText || t(this.lang, 'gestartet'));
+                if (this.config.startMessage)
+                    await this.sendeSystem(this.config.startText || t(this.lang, 'gestartet'));
             }
         });
         this.client.on('disconnected', () => this.setStateAsync('info.connection', false, true));
-        this.client.on('update', u => this.onUpdate(u).catch(e => this.log.error(`Update ${u.update_id}: ${e.stack || e.message}`)));
+        this.client.on('update', u =>
+            this.onUpdate(u).catch(e => this.log.error(`Update ${u.update_id}: ${e.stack || e.message}`)),
+        );
         this.client.start();
 
         const tage = Number(this.config.deleteFilesDays) || 0;
@@ -101,21 +137,33 @@ class GlxChat extends utils.Adapter {
         const port = Number(this.config.serverPort) || 8096;
         try {
             if (!ChatServer) ({ ChatServer } = require('./lib/server/server'));
-            const version = (await this.getForeignObjectAsync(`system.adapter.${this.namespace}`))?.common?.version || '';
+            const version =
+                (await this.getForeignObjectAsync(`system.adapter.${this.namespace}`))?.common?.version || '';
             this.chatServer = new ChatServer({
-                ordner: path.join(utils.getAbsoluteInstanceDataDir(this), 'chatserver'), port, bind: '0.0.0.0', version,
-                log: this.log, externeAdresse: String(this.config.externeAdresse || '').trim(),
-                ereignis: name => { if (name === 'benutzer' && this.wartetAufKonto) this.serverBotEinrichten().catch(e => this.log.error(e.message)); },
+                ordner: path.join(utils.getAbsoluteInstanceDataDir(this), 'chatserver'),
+                port,
+                bind: '0.0.0.0',
+                version,
+                log: this.log,
+                externeAdresse: String(this.config.externeAdresse || '').trim(),
+                ereignis: name => {
+                    if (name === 'benutzer' && this.wartetAufKonto)
+                        this.serverBotEinrichten().catch(e => this.log.error(e.message));
+                },
             });
             await this.chatServer.starten();
         } catch (e) {
-            this.log.error(`${t(this.lang, 'serverFehler')}: ${e.code === 'EADDRINUSE' ? t(this.lang, 'serverPortBelegt').replace('%s', port) : e.message}`);
+            this.log.error(
+                `${t(this.lang, 'serverFehler')}: ${e.code === 'EADDRINUSE' ? t(this.lang, 'serverPortBelegt').replace('%s', port) : e.message}`,
+            );
             this.chatServer = null;
             return !!(this.config.url && this.config.botKey);
         }
         const lan = this.lanAdresse(port);
         const link = String(this.config.externeAdresse || '').trim() || lan;
-        this.log.info(`${t(this.lang, 'serverLaeuft')}: ${lan}${this.config.externeAdresse ? ' / ' + this.config.externeAdresse : ''}`);
+        this.log.info(
+            `${t(this.lang, 'serverLaeuft')}: ${lan}${this.config.externeAdresse ? ` / ${this.config.externeAdresse}` : ''}`,
+        );
         const lokal = `http://127.0.0.1:${port}`;
         const native = {};
         if (this.config.chatLink !== link) native.chatLink = link;
@@ -156,7 +204,9 @@ class GlxChat extends utils.Adapter {
         const k = this.serverBotSchluessel();
         if (!k) return;
         this.wartetAufKonto = false;
-        await this.extendForeignObjectAsync(`system.adapter.${this.namespace}`, { native: { url: `http://127.0.0.1:${Number(this.config.serverPort) || 8096}`, botKey: this.encrypt(k) } });
+        await this.extendForeignObjectAsync(`system.adapter.${this.namespace}`, {
+            native: { url: `http://127.0.0.1:${Number(this.config.serverPort) || 8096}`, botKey: this.encrypt(k) },
+        });
     }
 
     lanAdresse(port) {
@@ -170,19 +220,31 @@ class GlxChat extends utils.Adapter {
     async serverPruefen(adresse) {
         const L = this.lang;
         if (!this.chatServer) return { error: t(L, 'serverAus') };
-        let a = String(adresse || this.config.externeAdresse || '').trim().replace(/\/+$/, '');
+        let a = String(adresse || this.config.externeAdresse || '')
+            .trim()
+            .replace(/\/+$/, '');
         if (!a) return { error: t(L, 'serverKeineAdresse') };
-        if (!/^https?:\/\//i.test(a)) a = 'https://' + a;
+        if (!/^https?:\/\//i.test(a)) a = `https://${a}`;
         const n = this.chatServer.pruefWert();
         try {
             const r = await fetch(`${a}/api/pruefen/${n}`, { signal: AbortSignal.timeout(10000), redirect: 'follow' });
             const j = await r.json().catch(() => null);
-            if (r.ok && j && j.ok) return { result: `✅ ${t(L, 'serverErreichbar').replace('%s', a)}${a.startsWith('http://') ? ' ⚠️ ' + t(L, 'serverOhneHttps') : ''}` };
+            if (r.ok && j && j.ok)
+                return {
+                    result: `✅ ${t(L, 'serverErreichbar').replace('%s', a)}${a.startsWith('http://') ? ` ⚠️ ${t(L, 'serverOhneHttps')}` : ''}`,
+                };
             if (r.ok && j && j.ok === false) return { error: `❌ ${t(L, 'serverAndererServer').replace('%s', a)}` };
             return { error: `❌ ${t(L, 'serverAntwortFalsch').replace('%s', a).replace('%n', String(r.status))}` };
         } catch (e) {
             const c = e.cause?.code || e.name || '';
-            const grund = c === 'ENOTFOUND' ? t(L, 'serverDnsFehlt') : c === 'ECONNREFUSED' || c === 'TimeoutError' || c === 'ETIMEDOUT' ? t(L, 'serverNichtErreicht') : /CERT|SSL|TLS/i.test(c + e.message) ? t(L, 'serverZertifikat') : e.message;
+            const grund =
+                c === 'ENOTFOUND'
+                    ? t(L, 'serverDnsFehlt')
+                    : c === 'ECONNREFUSED' || c === 'TimeoutError' || c === 'ETIMEDOUT'
+                      ? t(L, 'serverNichtErreicht')
+                      : /CERT|SSL|TLS/i.test(c + e.message)
+                        ? t(L, 'serverZertifikat')
+                        : e.message;
             return { error: `❌ ${a}: ${grund}` };
         }
     }
@@ -192,12 +254,15 @@ class GlxChat extends utils.Adapter {
             if (this.chatServer) this.chatServer.stoppen().catch(() => {});
             if (this.aufraeumTimer) this.clearInterval(this.aufraeumTimer);
             for (const f of this.fragen) {
-                clearTimeout(f.timer);
+                timer.clear(f.timer);
                 f.cb('__timeout__');
             }
             this.fragen = [];
             if (this.client && this.client.verbunden && this.config.stopMessage) {
-                await Promise.race([this.sendeSystem(this.config.stopText || t(this.lang, 'beendet')), new Promise(r => setTimeout(r, 2000))]);
+                await Promise.race([
+                    this.sendeSystem(this.config.stopText || t(this.lang, 'beendet')),
+                    new Promise(r => timer.timeout(r, 2000)),
+                ]);
             }
             if (this.client) this.client.stop();
             await this.setStateAsync('info.connection', false, true);
@@ -215,7 +280,13 @@ class GlxChat extends utils.Adapter {
     async ladeChats() {
         try {
             const liste = await this.client.call('getChats');
-            for (const c of liste || []) this.chats[c.id] = { id: c.id, type: c.type, title: c.title || c.first_name || c.username || String(c.id), username: c.username };
+            for (const c of liste || [])
+                this.chats[c.id] = {
+                    id: c.id,
+                    type: c.type,
+                    title: c.title || c.first_name || c.username || String(c.id),
+                    username: c.username,
+                };
             await this.setStateAsync('communicate.chats', JSON.stringify(this.chats), true);
         } catch (e) {
             this.log.debug(`getChats nicht verfügbar: ${e.message}`);
@@ -243,14 +314,26 @@ class GlxChat extends utils.Adapter {
         return u;
     }
 
-    /** Empfänger aus user (Komma-Liste, Name oder @Benutzername) bzw. chatId bestimmen. */
+    /** Empfänger aus user (Komma-Liste, Name oder `@Benutzername`) bzw. chatId bestimmen. */
     empfaenger(obj) {
         const chatId = obj.chatId ?? obj.chat_id;
-        if (chatId !== undefined && chatId !== null && chatId !== '') return String(chatId).split(',').map(s => s.trim()).filter(Boolean);
+        if (chatId !== undefined && chatId !== null && chatId !== '')
+            return String(chatId)
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
         const alle = Object.values(this.users).filter(u => u.authenticated && u.chatId);
         if (obj.user) {
-            const namen = String(obj.user).split(',').map(s => s.trim().replace(/^@/, '').toLowerCase()).filter(Boolean);
-            const treffer = alle.filter(u => namen.includes(String(u.userName).toLowerCase()) || namen.includes(String(u.firstName).toLowerCase()) || namen.includes(String(u.id)));
+            const namen = String(obj.user)
+                .split(',')
+                .map(s => s.trim().replace(/^@/, '').toLowerCase())
+                .filter(Boolean);
+            const treffer = alle.filter(
+                u =>
+                    namen.includes(String(u.userName).toLowerCase()) ||
+                    namen.includes(String(u.firstName).toLowerCase()) ||
+                    namen.includes(String(u.id)),
+            );
             if (!treffer.length) this.log.warn(`Kein angemeldeter Benutzer passt zu "${obj.user}"`);
             return treffer.map(u => String(u.chatId));
         }
@@ -260,14 +343,19 @@ class GlxChat extends utils.Adapter {
 
     // ---------------- Empfang ----------------
     async onUpdate(u) {
-        if (this.config.storeRawRequest !== false) await this.setStateAsync('communicate.requestRaw', JSON.stringify(u), true);
-        if (u.message || u.edited_message || u.channel_post) return this.neueNachricht(u.message || u.edited_message || u.channel_post, !!u.edited_message);
+        if (this.config.storeRawRequest !== false)
+            await this.setStateAsync('communicate.requestRaw', JSON.stringify(u), true);
+        if (u.message || u.edited_message || u.channel_post)
+            return this.neueNachricht(u.message || u.edited_message || u.channel_post, !!u.edited_message);
         if (u.callback_query) return this.callback(u.callback_query);
         if (u.menu_action) {
             await this.setStateAsync('communicate.menuAction', JSON.stringify(u.menu_action), true);
             return;
         }
-        if (u.chat_member) this.log.info(`Chat ${u.chat_member.chat?.title || u.chat_member.chat?.id}: ${u.chat_member.user?.first_name} ${u.chat_member.status}`);
+        if (u.chat_member)
+            this.log.info(
+                `Chat ${u.chat_member.chat?.title || u.chat_member.chat?.id}: ${u.chat_member.user?.first_name} ${u.chat_member.status}`,
+            );
     }
 
     async neueNachricht(msg, bearbeitet) {
@@ -301,11 +389,19 @@ class GlxChat extends utils.Adapter {
         await this.setStateAsync('communicate.requestChatId', String(msg.chat.id), true);
         await this.setStateAsync('communicate.requestMessageId', Number(msg.message_id), true);
         await this.setStateAsync('communicate.requestUserId', String(from.id), true);
-        await this.setStateAsync('communicate.requestThreadId', msg.message_thread_id ? String(msg.message_thread_id) : '', true);
+        await this.setStateAsync(
+            'communicate.requestThreadId',
+            msg.message_thread_id ? String(msg.message_thread_id) : '',
+            true,
+        );
 
         if (msg.location) {
             const l = msg.location;
-            await this.setStateAsync('communicate.requestLocation', JSON.stringify({ latitude: l.latitude, longitude: l.longitude }), true);
+            await this.setStateAsync(
+                'communicate.requestLocation',
+                JSON.stringify({ latitude: l.latitude, longitude: l.longitude }),
+                true,
+            );
             await this.setStateAsync('communicate.requestLocationLive', !!l.live_period, true);
             await this.setStateAsync('communicate.requestLocationHeading', l.heading ?? null, true);
             await this.setStateAsync('communicate.requestLocationAccuracy', l.horizontal_accuracy ?? null, true);
@@ -328,7 +424,11 @@ class GlxChat extends utils.Adapter {
         // text2command
         if (this.config.text2command && !text.startsWith('/')) {
             try {
-                const antwort = await this.sendToAsync(this.config.text2command, 'send', { text, language: this.lang, user: this.nameVon(from) });
+                const antwort = await this.sendToAsync(this.config.text2command, 'send', {
+                    text,
+                    language: this.lang,
+                    user: this.nameVon(from),
+                });
                 const a = antwort && (antwort.response || antwort.text || antwort);
                 if (a && typeof a === 'string') await this.antworte(msg.chat.id, a);
             } catch (e) {
@@ -350,17 +450,22 @@ class GlxChat extends utils.Adapter {
     }
 
     beantworteFrage(chatId, messageId, daten, from, cqId) {
-        const i = this.fragen.findIndex(f => (messageId ? f.messageIds.includes(Number(messageId)) : f.chatIds.includes(String(chatId)) && f.text));
+        const i = this.fragen.findIndex(f =>
+            messageId ? f.messageIds.includes(Number(messageId)) : f.chatIds.includes(String(chatId)) && f.text,
+        );
         if (i < 0) return false;
         const f = this.fragen.splice(i, 1)[0];
-        clearTimeout(f.timer);
+        timer.clear(f.timer);
         if (cqId) this.client.call('answerCallbackQuery', { callback_query_id: cqId }).catch(() => {});
         f.cb({ data: daten, user: this.nameVon(from), userId: from.id, chatId, messageId });
         return true;
     }
 
     async stateBefehl(chatId, text) {
-        const teile = text.replace(/^\/state\s+/i, '').trim().split(/\s+/);
+        const teile = text
+            .replace(/^\/state\s+/i, '')
+            .trim()
+            .split(/\s+/);
         const id = teile.shift();
         try {
             if (!teile.length) {
@@ -387,7 +492,10 @@ class GlxChat extends utils.Adapter {
         try {
             const { info, data } = await this.client.download(d.file_id);
             fs.mkdirSync(path.join(this.dateiOrdner, art), { recursive: true });
-            const endung = path.extname(d.file_name || info.file_name || '') || { photo: '.jpg', voice: '.ogg', video: '.mp4', audio: '.mp3', animation: '.gif' }[art] || '';
+            const endung =
+                path.extname(d.file_name || info.file_name || '') ||
+                { photo: '.jpg', voice: '.ogg', video: '.mp4', audio: '.mp3', animation: '.gif' }[art] ||
+                '';
             const name = `${new Date().toISOString().replace(/[:.]/g, '-')}_${(d.file_name || info.file_name || art).replace(/[^\w.-]+/g, '_').replace(/\.[^.]+$/, '')}${endung}`;
             const ziel = path.join(this.dateiOrdner, art, name);
             fs.writeFileSync(ziel, data);
@@ -427,7 +535,10 @@ class GlxChat extends utils.Adapter {
                 if (!c || !c.enabled) continue;
                 const obj = await this.getForeignObjectAsync(r.id);
                 if (!obj || obj.type !== 'state') continue;
-                const name = typeof obj.common.name === 'object' ? obj.common.name[this.lang] || obj.common.name.en || obj.common.name.de : obj.common.name;
+                const name =
+                    typeof obj.common.name === 'object'
+                        ? obj.common.name[this.lang] || obj.common.name.en || obj.common.name.de
+                        : obj.common.name;
                 this.easy[r.id] = {
                     id: r.id,
                     alias: String(c.alias || name || r.id).trim(),
@@ -448,25 +559,28 @@ class GlxChat extends utils.Adapter {
         } catch (e) {
             this.log.warn(`Easy-Keyboard: ${e.message}`);
         }
-        for (const id of Object.keys(alt)) if (alt[id].report && !(this.easy[id] && this.easy[id].report)) this.unsubscribeForeignStates(id);
-        for (const e of Object.values(this.easy)) if (e.report && !(alt[e.id] && alt[e.id].report)) this.subscribeForeignStates(e.id);
+        for (const id of Object.keys(alt))
+            if (alt[id].report && !(this.easy[id] && this.easy[id].report)) this.unsubscribeForeignStates(id);
+        for (const e of Object.values(this.easy))
+            if (e.report && !(alt[e.id] && alt[e.id].report)) this.subscribeForeignStates(e.id);
         this.log.debug(`Easy-Keyboard: ${Object.keys(this.easy).length} Datenpunkte`);
     }
 
     async onObjectChange(id, obj) {
         const hatCustom = obj && obj.common && obj.common.custom && obj.common.custom[this.namespace];
         if (hatCustom || this.easy[id]) {
-            clearTimeout(this._easyTimer);
-            this._easyTimer = setTimeout(() => this.easyLaden(), 1000);
+            timer.clear(this._easyTimer);
+            this._easyTimer = timer.timeout(() => this.easyLaden(), 1000);
         }
     }
 
     /** Wert lesbar machen (AN/AUS, Texte aus common.states, Einheit). */
     easyWert(e, val) {
         if (val === null || val === undefined) return '–';
-        if (e.type === 'boolean' || typeof val === 'boolean') return val ? (e.onStatus || t(this.lang, 'an')) : (e.offStatus || t(this.lang, 'aus'));
+        if (e.type === 'boolean' || typeof val === 'boolean')
+            return val ? e.onStatus || t(this.lang, 'an') : e.offStatus || t(this.lang, 'aus');
         if (e.states && typeof e.states === 'object' && e.states[val] !== undefined) return String(e.states[val]);
-        return `${val}${e.unit ? ' ' + e.unit : ''}`;
+        return `${val}${e.unit ? ` ${e.unit}` : ''}`;
     }
 
     tastaturZeilen(texte, proZeile) {
@@ -481,53 +595,100 @@ class GlxChat extends utils.Adapter {
         const befehl = (this.config.keyboard || '/cmds').trim();
         const liste = Object.values(this.easy).sort((a, b) => a.alias.localeCompare(b.alias));
         if (befehl && text.toLowerCase() === befehl.toLowerCase()) {
-            if (!liste.length) { await this.antworte(chatId, t(this.lang, 'keineDatenpunkte')); return true; }
+            if (!liste.length) {
+                await this.antworte(chatId, t(this.lang, 'keineDatenpunkte'));
+                return true;
+            }
             const zeilen = this.tastaturZeilen(liste.map(e => e.alias));
             zeilen.push([{ text: t(this.lang, 'schliessen') }]);
-            await this.antworte(chatId, t(this.lang, 'tastatur'), { reply_markup: { keyboard: zeilen, resize_keyboard: true } });
+            await this.antworte(chatId, t(this.lang, 'tastatur'), {
+                reply_markup: { keyboard: zeilen, resize_keyboard: true },
+            });
             return true;
         }
         if (!liste.length) return false;
-        if (text === t(this.lang, 'schliessen')) { await this.antworte(chatId, '👌', { reply_markup: { remove_keyboard: true } }); return true; }
+        if (text === t(this.lang, 'schliessen')) {
+            await this.antworte(chatId, '👌', { reply_markup: { remove_keyboard: true } });
+            return true;
+        }
         const klein = text.toLowerCase();
         // ganzer Alias: Wert zeigen + passende Tasten
         let e = liste.find(x => x.alias.toLowerCase() === klein);
         if (e) {
             const st = e.writeOnly ? null : await this.getForeignStateAsync(e.id);
             const zeigen = e.writeOnly ? '' : t(this.lang, 'wert', e.alias, this.easyWert(e, st && st.val));
-            if (e.readOnly) { await this.antworte(chatId, zeigen || t(this.lang, 'nurLesen', e.alias)); return true; }
+            if (e.readOnly) {
+                await this.antworte(chatId, zeigen || t(this.lang, 'nurLesen', e.alias));
+                return true;
+            }
             if (e.type === 'boolean') {
-                const an = e.onCommand || `${e.alias} ${t(this.lang, 'an')}`, aus = e.offCommand || `${e.alias} ${t(this.lang, 'aus')}`;
+                const an = e.onCommand || `${e.alias} ${t(this.lang, 'an')}`,
+                    aus = e.offCommand || `${e.alias} ${t(this.lang, 'aus')}`;
                 const tasten = e.onlyTrue ? [an] : [an, aus];
                 const zeilen = this.tastaturZeilen(tasten, e.buttons || 2);
                 zeilen.push([{ text: (this.config.keyboard || '/cmds').trim() }]);
-                await this.antworte(chatId, zeigen || e.alias, { reply_markup: { keyboard: zeilen, resize_keyboard: true } });
+                await this.antworte(chatId, zeigen || e.alias, {
+                    reply_markup: { keyboard: zeilen, resize_keyboard: true },
+                });
                 return true;
             }
             if (e.states && typeof e.states === 'object') {
-                const zeilen = this.tastaturZeilen(Object.values(e.states).map(x => `${e.alias} ${x}`), e.buttons || 2);
+                const zeilen = this.tastaturZeilen(
+                    Object.values(e.states).map(x => `${e.alias} ${x}`),
+                    e.buttons || 2,
+                );
                 zeilen.push([{ text: (this.config.keyboard || '/cmds').trim() }]);
-                await this.antworte(chatId, zeigen || e.alias, { reply_markup: { keyboard: zeilen, resize_keyboard: true } });
+                await this.antworte(chatId, zeigen || e.alias, {
+                    reply_markup: { keyboard: zeilen, resize_keyboard: true },
+                });
                 return true;
             }
-            await this.antworte(chatId, `${zeigen ? zeigen + '\n' : ''}${t(this.lang, 'neuerWert', e.alias)}`);
+            await this.antworte(chatId, `${zeigen ? `${zeigen}\n` : ''}${t(this.lang, 'neuerWert', e.alias)}`);
             return true;
         }
         // "Alias Wert" bzw. eigene An/Aus-Befehle
-        e = liste.find(x => (x.onCommand && x.onCommand.toLowerCase() === klein) || (x.offCommand && x.offCommand.toLowerCase() === klein));
+        e = liste.find(
+            x =>
+                (x.onCommand && x.onCommand.toLowerCase() === klein) ||
+                (x.offCommand && x.offCommand.toLowerCase() === klein),
+        );
         let wert;
         if (e) wert = e.onCommand && e.onCommand.toLowerCase() === klein;
         else {
-            e = liste.filter(x => klein.startsWith(x.alias.toLowerCase() + ' ')).sort((a, b) => b.alias.length - a.alias.length)[0];
+            e = liste
+                .filter(x => klein.startsWith(`${x.alias.toLowerCase()} `))
+                .sort((a, b) => b.alias.length - a.alias.length)[0];
             if (!e) return false;
             const roh = text.slice(e.alias.length + 1).trim();
             const rk = roh.toLowerCase();
             if (e.type === 'boolean') {
-                if ([t(this.lang, 'an').toLowerCase(), 'on', 'an', 'true', '1', (e.onStatus || '').toLowerCase()].includes(rk)) wert = true;
-                else if ([t(this.lang, 'aus').toLowerCase(), 'off', 'aus', 'false', '0', (e.offStatus || '').toLowerCase()].includes(rk)) wert = false;
+                if (
+                    [
+                        t(this.lang, 'an').toLowerCase(),
+                        'on',
+                        'an',
+                        'true',
+                        '1',
+                        (e.onStatus || '').toLowerCase(),
+                    ].includes(rk)
+                )
+                    wert = true;
+                else if (
+                    [
+                        t(this.lang, 'aus').toLowerCase(),
+                        'off',
+                        'aus',
+                        'false',
+                        '0',
+                        (e.offStatus || '').toLowerCase(),
+                    ].includes(rk)
+                )
+                    wert = false;
                 else return false;
             } else if (e.states && typeof e.states === 'object') {
-                const k = Object.keys(e.states).find(k => String(e.states[k]).toLowerCase() === rk || k.toLowerCase() === rk);
+                const k = Object.keys(e.states).find(
+                    k => String(e.states[k]).toLowerCase() === rk || k.toLowerCase() === rk,
+                );
                 if (k === undefined) return false;
                 wert = e.type === 'number' ? Number(k) : k;
             } else if (e.type === 'number') {
@@ -535,7 +696,10 @@ class GlxChat extends utils.Adapter {
                 if (roh === '' || isNaN(wert)) return false;
             } else wert = roh;
         }
-        if (e.readOnly) { await this.antworte(chatId, t(this.lang, 'nurLesen', e.alias)); return true; }
+        if (e.readOnly) {
+            await this.antworte(chatId, t(this.lang, 'nurLesen', e.alias));
+            return true;
+        }
         if (e.onlyTrue && wert === false) return false;
         try {
             await this.setForeignStateAsync(e.id, wert, false);
@@ -580,14 +744,34 @@ class GlxChat extends utils.Adapter {
         this.parseModeAusText(obj);
 
         // Telegram-Form: { editMessageText: {options:{chat_id,message_id,...}}, text }
-        for (const k of ['editMessageText', 'editMessageCaption', 'editMessageMedia', 'editMessageReplyMarkup', 'deleteMessage']) {
-            if (obj[k]) return this.bearbeiten(k, { ...(obj[k].options || obj[k]), ...(k === 'editMessageText' && obj.text !== undefined ? { text: obj.text } : {}), ...(k === 'editMessageCaption' && obj.text !== undefined ? { caption: obj.text } : {}), ...(k === 'editMessageMedia' && obj[k].media ? { media: obj[k].media } : {}) });
+        for (const k of [
+            'editMessageText',
+            'editMessageCaption',
+            'editMessageMedia',
+            'editMessageReplyMarkup',
+            'deleteMessage',
+        ]) {
+            if (obj[k])
+                return this.bearbeiten(k, {
+                    ...(obj[k].options || obj[k]),
+                    ...(k === 'editMessageText' && obj.text !== undefined ? { text: obj.text } : {}),
+                    ...(k === 'editMessageCaption' && obj.text !== undefined ? { caption: obj.text } : {}),
+                    ...(k === 'editMessageMedia' && obj[k].media ? { media: obj[k].media } : {}),
+                });
         }
         if (obj.answerCallbackQuery) {
-            const userId = obj.userId || Object.values(this.users).find(u => obj.user && (u.userName === obj.user || u.firstName === obj.user))?.id || Object.keys(this.letzteCallback).pop();
+            const userId =
+                obj.userId ||
+                Object.values(this.users).find(u => obj.user && (u.userName === obj.user || u.firstName === obj.user))
+                    ?.id ||
+                Object.keys(this.letzteCallback).pop();
             const id = obj.callbackQueryId || this.letzteCallback[userId];
             if (!id) throw new Error('Kein offener Button-Klick zum Beantworten');
-            await this.client.call('answerCallbackQuery', { callback_query_id: id, text: obj.answerCallbackQuery.text, show_alert: !!(obj.answerCallbackQuery.showAlert || obj.answerCallbackQuery.show_alert) });
+            await this.client.call('answerCallbackQuery', {
+                callback_query_id: id,
+                text: obj.answerCallbackQuery.text,
+                show_alert: !!(obj.answerCallbackQuery.showAlert || obj.answerCallbackQuery.show_alert),
+            });
             return 1;
         }
 
@@ -628,29 +812,52 @@ class GlxChat extends utils.Adapter {
             try {
                 switch (art) {
                     case 'message':
-                        if (obj.text === undefined || obj.text === null || obj.text === '') throw new Error('Kein Text angegeben');
+                        if (obj.text === undefined || obj.text === null || obj.text === '')
+                            throw new Error('Kein Text angegeben');
                         res = await this.langerText(p, String(obj.text));
                         break;
                     case 'chatAction':
-                        res = await this.client.call('sendChatAction', { chat_id: chatId, action: obj.chatAction || obj.text || 'typing' });
+                        res = await this.client.call('sendChatAction', {
+                            chat_id: chatId,
+                            action: obj.chatAction || obj.text || 'typing',
+                        });
                         break;
                     case 'location': {
                         const l = obj.location || obj;
-                        res = await this.client.call('sendLocation', { ...p, latitude: Number(l.latitude), longitude: Number(l.longitude) });
+                        res = await this.client.call('sendLocation', {
+                            ...p,
+                            latitude: Number(l.latitude),
+                            longitude: Number(l.longitude),
+                        });
                         break;
                     }
                     case 'venue': {
                         const v = obj.venue || obj;
-                        res = await this.client.call('sendVenue', { ...p, latitude: Number(v.latitude), longitude: Number(v.longitude), title: v.title, address: v.address });
+                        res = await this.client.call('sendVenue', {
+                            ...p,
+                            latitude: Number(v.latitude),
+                            longitude: Number(v.longitude),
+                            title: v.title,
+                            address: v.address,
+                        });
                         break;
                     }
                     case 'contact': {
                         const c = obj.contact || obj;
-                        res = await this.client.call('sendContact', { ...p, phone_number: c.phone_number || c.phone, first_name: c.first_name || c.name, last_name: c.last_name });
+                        res = await this.client.call('sendContact', {
+                            ...p,
+                            phone_number: c.phone_number || c.phone,
+                            first_name: c.first_name || c.name,
+                            last_name: c.last_name,
+                        });
                         break;
                     }
                     case 'poll':
-                        res = await this.client.call('sendPoll', { ...p, question: obj.poll.question, options: obj.poll.options });
+                        res = await this.client.call('sendPoll', {
+                            ...p,
+                            question: obj.poll.question,
+                            options: obj.poll.options,
+                        });
                         break;
                     case 'mediaGroup': {
                         const liste = obj.mediaGroup || obj.media;
@@ -664,13 +871,23 @@ class GlxChat extends utils.Adapter {
                                 media.push({ type: m.type || d.art, media: `attach://f${i}`, caption: m.caption });
                             }
                         }
-                        res = await this.client.call('sendMediaGroup', { chat_id: chatId, media, disable_notification: opts.disable_notification }, uploads);
+                        res = await this.client.call(
+                            'sendMediaGroup',
+                            { chat_id: chatId, media, disable_notification: opts.disable_notification },
+                            uploads,
+                        );
                         break;
                     }
                     default:
                         if (!METHODE[art]) throw new Error(`Unbekannte Nachrichtenart "${art}"`);
                         if (datei.url) res = await this.client.call(METHODE[art], { ...p, [art]: datei.url });
-                        else res = await this.client.call(METHODE[art], p, { feld: art, data: datei.data, name: datei.name, mime: datei.mime });
+                        else
+                            res = await this.client.call(METHODE[art], p, {
+                                feld: art,
+                                data: datei.data,
+                                name: datei.name,
+                                mime: datei.mime,
+                            });
                 }
                 anzahl++;
                 const letzte = Array.isArray(res) ? res[res.length - 1] : res;
@@ -678,7 +895,8 @@ class GlxChat extends utils.Adapter {
                     this.letzteNachricht[chatId] = letzte.message_id;
                     await this.setStateAsync('communicate.botSendChatId', String(chatId), true);
                     await this.setStateAsync('communicate.botSendMessageId', Number(letzte.message_id), true);
-                    if (this.config.storeRawRequest !== false) await this.setStateAsync('communicate.botSendRaw', JSON.stringify(letzte), true);
+                    if (this.config.storeRawRequest !== false)
+                        await this.setStateAsync('communicate.botSendRaw', JSON.stringify(letzte), true);
                 }
                 if (obj._antworten) obj._antworten.push(letzte);
             } catch (e) {
@@ -695,7 +913,11 @@ class GlxChat extends utils.Adapter {
         let res;
         for (let i = 0; i < text.length; i += max) {
             const letzteTeil = i + max >= text.length;
-            res = await this.client.call('sendMessage', { ...p, text: text.slice(i, i + max), reply_markup: letzteTeil ? p.reply_markup : undefined });
+            res = await this.client.call('sendMessage', {
+                ...p,
+                text: text.slice(i, i + max),
+                reply_markup: letzteTeil ? p.reply_markup : undefined,
+            });
         }
         return res;
     }
@@ -709,7 +931,12 @@ class GlxChat extends utils.Adapter {
         delete params.chatId;
         delete params.messageId;
         let upload = null;
-        if (methode === 'editMessageMedia' && params.media && typeof params.media.media === 'string' && !/^https?:/i.test(params.media.media)) {
+        if (
+            methode === 'editMessageMedia' &&
+            params.media &&
+            typeof params.media.media === 'string' &&
+            !/^https?:/i.test(params.media.media)
+        ) {
             const d = await loadFile(this, params.media.media);
             if (d.url) params.media = { ...params.media, type: params.media.type || d.art, media: d.url };
             else {
@@ -727,7 +954,8 @@ class GlxChat extends utils.Adapter {
             if (!state.ack || this._easyLetzt?.[id] === state.val) return;
             (this._easyLetzt ||= {})[id] = state.val;
             const e = this.easy[id];
-            if (!e.onlyTrue || state.val === true) await this.sendeSystem(t(this.lang, 'geaendert', e.alias, this.easyWert(e, state.val)));
+            if (!e.onlyTrue || state.val === true)
+                await this.sendeSystem(t(this.lang, 'geaendert', e.alias, this.easyWert(e, state.val)));
             return;
         }
         if (!state || state.ack || !this.client) return;
@@ -769,29 +997,53 @@ class GlxChat extends utils.Adapter {
                 case 'kontoAnmelden': {
                     if (!this.konto) this.konto = new GlxKonto({ log: this.log, name: this.namespace });
                     let ziel = p.url || this.config.url;
-                    if (this.chatServer && (!ziel || /^https?:\/\/(127\.0\.0\.1|localhost)/i.test(ziel))) ziel = String(this.config.externeAdresse || '').trim() || this.lanAdresse(Number(this.config.serverPort) || 8096);
+                    if (this.chatServer && (!ziel || /^https?:\/\/(127\.0\.0\.1|localhost)/i.test(ziel)))
+                        ziel =
+                            String(this.config.externeAdresse || '').trim() ||
+                            this.lanAdresse(Number(this.config.serverPort) || 8096);
                     const r = await this.konto.starten(ziel);
-                    return antwort({ openUrl: r.login, window: '_blank', native: { url: r.basis, kontoStand: String(Date.now()) } });
+                    return antwort({
+                        openUrl: r.login,
+                        window: '_blank',
+                        native: { url: r.basis, kontoStand: String(Date.now()) },
+                    });
                 }
                 case 'kontoBots': {
                     const k = this.konto;
                     if (!k || (!k.konto && !k.flow)) return antwort([{ value: '', label: t(this.lang, 'kontoErst') }]);
                     // wartet, bis die Anmeldung im Browser bestätigt ist (höchstens 3 Minuten)
-                    for (let i = 0; i < 180 && !k.konto && k.flow; i++) await new Promise(r => setTimeout(r, 1000));
+                    for (let i = 0; i < 180 && !k.konto && k.flow; i++) await new Promise(r => timer.timeout(r, 1000));
                     if (!k.konto) return antwort([{ value: '', label: t(this.lang, 'kontoErst') }]);
                     const bots = await k.bots();
-                    return antwort([{ value: 'neu', label: `➕ ${t(this.lang, 'kontoNeu')}` }, ...bots.map(b => ({ value: String(b.id), label: `🤖 ${b.name} (@${b.username})` }))]);
+                    return antwort([
+                        { value: 'neu', label: `➕ ${t(this.lang, 'kontoNeu')}` },
+                        ...bots.map(b => ({ value: String(b.id), label: `🤖 ${b.name} (@${b.username})` })),
+                    ]);
                 }
                 case 'kontoUebernehmen': {
                     if (!this.konto?.konto) return antwort({ error: t(this.lang, 'kontoErst') });
                     if (!p.wahl) return antwort({ error: t(this.lang, 'kontoWahl') });
                     const r = await this.konto.uebernehmen(p.wahl, p.name);
-                    return antwort({ native: { url: r.basis, botKey: r.key, botWahl: '', botInfo: `✅ ${r.bot.name} (@${r.bot.username}) – ${t(this.lang, 'kontoSpeichern')}${r.neuerSchluessel ? ' ⚠️ ' + t(this.lang, 'kontoNeuerKey') : ''}`, kontoStand: String(Date.now()) } });
+                    return antwort({
+                        native: {
+                            url: r.basis,
+                            botKey: r.key,
+                            botWahl: '',
+                            botInfo: `✅ ${r.bot.name} (@${r.bot.username}) – ${t(this.lang, 'kontoSpeichern')}${r.neuerSchluessel ? ` ⚠️ ${t(this.lang, 'kontoNeuerKey')}` : ''}`,
+                            kontoStand: String(Date.now()),
+                        },
+                    });
                 }
                 case 'serverPruefen':
                     return antwort(await this.serverPruefen(p.adresse));
                 case 'getUsers':
-                    return antwort(Object.values(this.users).map(u => ({ value: String(u.id), label: `${u.firstName}${u.userName ? ' (@' + u.userName + ')' : ''}`, ...u })));
+                    return antwort(
+                        Object.values(this.users).map(u => ({
+                            value: String(u.id),
+                            label: `${u.firstName}${u.userName ? ` (@${u.userName})` : ''}`,
+                            ...u,
+                        })),
+                    );
                 case 'getChats':
                     return antwort(Object.values(this.chats));
                 case 'deleteUser':
@@ -810,7 +1062,10 @@ class GlxChat extends utils.Adapter {
                 case 'pinChatMessage':
                 case 'unpinChatMessage':
                     if (msg.command.startsWith('pin') || msg.command.startsWith('unpin')) {
-                        await this.client.call(msg.command, { chat_id: p.chatId ?? p.chat_id, message_id: p.messageId ?? p.message_id });
+                        await this.client.call(msg.command, {
+                            chat_id: p.chatId ?? p.chat_id,
+                            message_id: p.messageId ?? p.message_id,
+                        });
                         return antwort({ result: 1 });
                     }
                     return antwort(await this.bearbeiten(msg.command, p));
@@ -824,7 +1079,9 @@ class GlxChat extends utils.Adapter {
                 case 'answerMenuAction':
                     return antwort({ result: await this.menue(msg.command, p) });
                 default: {
-                    const anzahl = await this.senden(p && typeof p === 'object' && Object.keys(p).length ? p : msg.message);
+                    const anzahl = await this.senden(
+                        p && typeof p === 'object' && Object.keys(p).length ? p : msg.message,
+                    );
                     return antwort(anzahl);
                 }
             }
@@ -840,13 +1097,22 @@ class GlxChat extends utils.Adapter {
         const q = { ...p };
         if (p.user || p.users) {
             // Bekannte Benutzer -> Chat-ID; Namen, die dem Bot noch nie geschrieben haben, löst die Cloud selbst auf (Anmeldename/E-Mail)
-            const namen = [].concat(p.users || [], p.user || []).flatMap(x => String(x).split(',')).map(s => s.trim().replace(/^@/, '')).filter(Boolean);
+            const namen = []
+                .concat(p.users || [], p.user || [])
+                .flatMap(x => String(x).split(','))
+                .map(s => s.trim().replace(/^@/, ''))
+                .filter(Boolean);
             const bekannt = Object.values(this.users).filter(u => u.chatId);
             q.chat_ids = [];
             const fremd = [];
             for (const n of namen) {
                 const k = n.toLowerCase();
-                const u = bekannt.find(x => String(x.userName).toLowerCase() === k || String(x.firstName).toLowerCase() === k || String(x.id) === n);
+                const u = bekannt.find(
+                    x =>
+                        String(x.userName).toLowerCase() === k ||
+                        String(x.firstName).toLowerCase() === k ||
+                        String(x.id) === n,
+                );
                 if (u) q.chat_ids.push(String(u.chatId));
                 else fremd.push(n);
             }
@@ -858,7 +1124,13 @@ class GlxChat extends utils.Adapter {
         }
         if (befehl === 'openChatMenu' && (q.chat_ids || q.usernames)) {
             const ziele = [...(q.chat_ids || []), ...(q.usernames || [])];
-            for (const id of ziele) await this.client.call('openChatMenu', { ...q, chat_ids: undefined, usernames: undefined, chat_id: id });
+            for (const id of ziele)
+                await this.client.call('openChatMenu', {
+                    ...q,
+                    chat_ids: undefined,
+                    usernames: undefined,
+                    chat_id: id,
+                });
             return ziele.length;
         }
         return this.client.call(befehl, q);
@@ -876,7 +1148,7 @@ class GlxChat extends utils.Adapter {
             text: !(p.reply_markup && p.reply_markup.inline_keyboard),
             cb: r => msg.callback && this.sendTo(msg.from, msg.command, r, msg.callback),
         };
-        f.timer = setTimeout(() => {
+        f.timer = timer.timeout(() => {
             this.fragen = this.fragen.filter(x => x !== f);
             f.cb('__timeout__');
         }, sek * 1000);
