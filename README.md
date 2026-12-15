@@ -102,6 +102,8 @@ Support: **info@glx-tools.de**
 ### 0.3.0 (2026-12-14)
 - New: own chat server – GLX Chat runs without GLX Cloud directly in ioBroker (port 8096). Create your account in the browser, the bot for ioBroker sets itself up. Guide "Make it reachable on the go" (DynDNS or own domain) with links and a check button.
 
+Older changes can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
+
 ## License
 MIT License
 
